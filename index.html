@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>材料的磁性:磁矩 · 分类 · 抗磁顺磁 · 交换作用 · 反铁磁亚铁磁 · 铁氧体 · 磁畴 · 磁滞回线 · 各向异性 · 磁致伸缩 · 温度组织影响 · 软硬旋矩压磁材料</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:页头 + 8 个步骤;主画布(全宽);副画布 | 本步讲解(要点 + 推理链 + 试一试);控制;名词解释;原理与公式。 */
+:root{
+  --bg:#F1F1F5; --surface:#FFFFFF; --surface-2:#F5F5F9; --ink:#191A24; --muted:#5E6072; --line:#D8D9E3;
+  --accent:#4C3FB8; --accent-ink:#FFFFFF; --accent-soft:#E7E4FA;
+  --atom:#3B3D52; --pos:#E03131; --neg:#1C7ED6; --wave:#4C3FB8; --c1:#E8590C; --c2:#2B8A3E; --c3:#C2255C; --gap:#E03131;
+  --grid:rgba(25,26,36,.08); --tick:rgba(25,26,36,.45); --pill:rgba(255,255,255,.93); --canvas:#FBFBFD;
+  --f-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0;font-weight:750}
+.lede{margin:6px 0 0;color:var(--muted);max-width:86ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.tab small{font-size:11.5px;color:var(--muted)}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:10px 14px 8px;flex-wrap:wrap}
+.panel-head b{font-size:14px;font-weight:650}
+.panel-head span{font-size:12px;color:var(--muted)}
+.cv{position:relative;width:100%;background:var(--canvas)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aBox{aspect-ratio:2.5/1;min-height:240px}
+#bBox{aspect-ratio:1.3/1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14.5px}
+.lesson ul,.lesson ol{margin:0;padding-left:20px;font-size:14px}
+.lesson li+li{margin-top:3px}
+.chain{border-left:3px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chain .q{font-family:"Times New Roman",Times,serif;font-size:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+.chain .q small{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:8px}
+.try{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.try b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px;align-items:end}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.field label{font-size:13.5px}
+.field output{font-family:var(--f-num);font-size:13px;font-weight:600}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.read{font-family:var(--f-num);font-size:13.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip b{color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface-2);font-size:13.5px}
+.gloss div b{display:block;color:var(--accent);margin-bottom:2px}
+details.theory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.theory>summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.theory>summary::-webkit-details-marker{display:none}
+details.theory>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.theory[open]>summary::before{transform:rotate(45deg)}
+details.theory>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.tb{padding:0 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.tb h3{font-size:15px;margin:0 0 6px}
+.tb p{margin:0 0 8px}
+.eq{font-family:"Times New Roman",Times,serif;font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+@media (max-width:900px){.pair,.tb{grid-template-columns:minmax(0,1fr)} #aBox{aspect-ratio:1.6/1} .tab{flex:1 1 calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<style>
+.ctab{border-collapse:collapse;font-size:12.5px;width:100%;margin:6px 0}
+.ctab th,.ctab td{border:1px solid var(--line);padding:2px 6px;text-align:center}
+.ctab th{background:var(--surface-2);color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">材料物理性能(北航·田莳)第6章 6.1–6.3 · 无机材料物理性能(清华·关振铎)第8章 8.1–8.4 · 交互演示</p>
+      <h1>磁性从哪里来,怎样“被磁化”,又怎样做成材料</h1>
+      <p class="lede">两本书合在一页:北航那本讲<b>磁学基本量、磁性分类、铁磁性理论(自发磁化、磁畴、技术磁化)、各向异性、磁致伸缩、环境因素</b>;清华那本补<b>原子磁性的本质、交换/超交换/双重交换、反铁磁与亚铁磁、铁氧体的结构和磁矩计算、软磁/硬磁/旋磁/矩磁/压磁材料</b>。十二步由小到大:一个电流环 → 原子磁矩 → 抗磁和顺磁 → 交换作用 → 反/亚铁磁 → 铁氧体 → 磁畴 → 磁滞回线 → 各向异性 → 磁致伸缩 → 温度与组织 → 材料应用。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="步骤" id="tabs"></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><b id="aTitle"></b><span id="aSub"></span></div>
+    <div class="cv" id="aBox"><canvas id="cvA"></canvas></div>
+  </section>
+
+  <section class="pair">
+    <div class="panel">
+      <div class="panel-head"><b id="bTitle"></b><span id="bSub"></span></div>
+      <div class="cv" id="bBox"><canvas id="cvB"></canvas></div>
+    </div>
+    <div class="card lesson" id="lesson"></div>
+  </section>
+
+  <section class="card">
+    <h2>控制</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="btns" id="btns"></div>
+    <div class="read" id="read" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>名词解释(正文里带虚线下划线的词可以点开)</h2>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <details class="theory">
+    <summary>本页公式汇总<span>基本量 · 居里定律 · 交换 · 各向异性 · 磁致伸缩</span></summary>
+    <div class="tb">
+      <section><h3>基本量</h3><div class="eq">m = IS;T = m×B;U = −m·B;F_x = m dB/dx
+B = μ₀H + μ₀M = μ₀(H+M);M = χH;μ_r = 1+χ;M = Σm/V
+CGS:B = H + 4πM;μ = 1 + 4πχ;1 A/m = 4π×10⁻³ Oe;1 T = 10⁴ Gs</div></section>
+      <section><h3>原子与顺磁</h3><div class="eq">m_e = (e/2m₀)L;m_z = m_lμ_B;m_sz = ±μ_B;μ_B = 9.27×10⁻²⁴ A·m²
+χ = nμ₀m²/(3kT) = C/T(居里);χ = C/(T−T_c)(居里–外斯);χ = C/(T+Θ),Θ ≈ T_N</div></section>
+      <section><h3>铁磁性</h3><div class="eq">交换积分 J > 0(R_ab/r > 3)→ 平行;J < 0 → 反平行
+E_k = K₀ + K₁(α²β²+β²γ²+γ²α²) + K₂α²β²γ²
+H_d = −NM;E_d = ½NM²(CGS);E_D = ½DM²(SI)
+λ_θ = (3/2)λ_s(cos²θ − 1/3);E_σ = (3/2)λ_sσ sin²θ
+Q = ∮H dB;M_s V = ΣM_iV_i;M_s(Fe-C) = 1720 − 74w_C(Gs)</div></section>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2, PI = Math.PI;
+const GL = {
+  '磁矩': 'm = IS,环形电流(磁偶极子)的磁性大小,方向由右手定则确定;物质磁性的最小基元。',
+  '磁化强度': 'M = Σm/V,单位体积内的磁矩;B = μ₀(H+M)。',
+  '磁化率': 'χ = M/H,反映材料磁化的能力;μ_r = 1+χ(SI)。',
+  '玻尔磁子': 'μ_B = eħ/2m = 9.27×10⁻²⁴ A·m²,电子磁矩的最小单位;自旋磁矩在场向的分量恰为 ±μ_B。',
+  '抗磁性': 'χ 为很小的负数(~10⁻⁶–10⁻⁵),来源于电子轨道运动在外场下的改变(楞次定律);电子壳层填满的物质。',
+  '顺磁性': 'χ 为小的正数,原子固有磁矩不为零,热运动使无场时 M = 0;符合居里定律 χ = C/T。',
+  '铁磁性': '弱场下即有很大磁化强度,χ 很大且非线性;原子磁矩因正的交换积分而平行排列(自发磁化);高于居里温度变顺磁。',
+  '反铁磁性': '交换积分 J < 0,相邻原子磁矩反平行、大小相同,总磁化强度 M = 0;高于奈尔点 T_N 变顺磁。',
+  '亚铁磁性': '两种次晶格的反平行磁矩大小不等,差值表现为宏观磁矩;绝大部分是金属氧化物(铁氧体),电阻率高。',
+  '交换作用': '相邻原子未满壳层电子间的量子力学静电作用,决定磁矩平行(J>0)还是反平行(J<0)排列。',
+  '超交换作用': '通过非磁性的氧离子(2p 电子)间接实现的交换作用,在氧化物中占主导,金属–氧–金属夹角 180° 时最强、90° 最弱。',
+  '双重交换': '同一元素不同价态的离子(如 Fe²⁺ 与 Fe³⁺)之间经氧离子的电子跳跃,只有助于正(平行)相互作用。',
+  '居里温度': 'T_c,铁磁性变为顺磁性的温度;其上服从居里–外斯 χ = C/(T−T_c)。',
+  '奈尔点': 'T_N,反铁磁性转变为顺磁性的温度,χ 在此最大。',
+  '磁畴': '自发磁化至饱和的小区域;磁畴之间的过渡层是畴壁(180°、90°);各畴磁矩方向不同所以大块铁磁体对外不显磁性。',
+  '畴壁': '相邻磁畴间原子磁矩逐步转向的过渡层(布洛赫壁:磁矩平行畴壁面),铁中约 300 个点阵常数厚;厚度由交换能与各向异性能平衡决定。',
+  '技术磁化': '外加磁场作用于磁畴使磁矩转向场方向的过程:畴壁迁移(可逆、不可逆)和磁畴旋转。',
+  '磁滞回线': 'B(M)–H 的封闭曲线;参量:饱和 M_s、剩磁 B_r(M_r)、矫顽力 H_c;面积 = 磁滞损耗 Q = ∮H dB。',
+  '磁晶各向异性': '单晶体沿不同晶向磁化难易不同(铁易轴 <100>、镍易轴 <111>、钴 [0001]);用 E_k 表示。',
+  '退磁场': '铁磁体表面磁极产生的、与 M 反向的场,H_d = −NM;N 为退磁因子,与形状有关(形状各向异性)。',
+  '磁致伸缩': '铁磁体在磁场中磁化时形状和尺寸的变化;λ = (l−l₀)/l₀,一般 10⁻⁶–10⁻³。',
+  '磁弹性能': '磁致伸缩受到限制时产生的弹性能,E_σ = (3/2)λ_sσ sin²θ。',
+  '铁氧体': '含铁的复合氧化物陶瓷磁性材料(尖晶石型、石榴石型、磁铅石型……),电阻率 10²–10⁶ Ω·m,半导体范畴,适合高频。',
+  '尖晶石': 'MFe₂O₄,氧离子近似密堆立方;A 位(四面体)和 B 位(八面体)。二价离子在 A 位为正型,在 B 位(Fe³⁺ 占 A 位)为反型。',
+  '软磁材料': '要求磁导率高、饱和磁感大、电阻高、损耗低(矫顽力小)。',
+  '硬磁材料': '永磁材料:剩磁 B_r 大、矫顽力 H_c 大,用最大磁能积 (BH)_max 衡量。',
+  '矩磁材料': '磁滞回线接近矩形,用 B_r/B_m 剩磁比等表征,可做记忆、开关元件(+B_r 为“1”,−B_r 为“0”)。',
+  '旋磁材料': '在互相垂直的直流磁场和微波磁场作用下,电磁波偏振面会旋转的材料(微波铁氧体)。',
+  '压磁材料': '磁致伸缩效应应用的铁氧体,用于电磁能与机械能互换的超声、磁声器件。'
+};
+$('gloss').innerHTML = Object.entries(GL).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) { const t = el.dataset.t; tip.innerHTML = `<b>${t}</b><br>${GL[t] || ''}`; tip.hidden = false; const r = el.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight; let x = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left)); let y = r.bottom + 6; if (y + th > window.innerHeight - 8) y = r.top - th - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tipFor = el; }
+document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) showTip(el); });
+document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && tipFor === el) { tip.hidden = true; tipFor = null; } });
+document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { if (tipFor === el && !tip.hidden) { tip.hidden = true; tipFor = null; } else showTip(el); } else if (!e.target.closest('.tip')) { tip.hidden = true; tipFor = null; } });
+
+const T = (w, l) => `<span class="term" data-t="${w}">${l || w}</span>`;
+/* ================= 画布工具 ================= */
+let C = {};
+const VARS = ['bg','surface','surface-2','ink','muted','line','accent','atom','pos','neg','wave','c1','c2','c3','gap','grid','tick','pill','canvas','f-ui','f-num'];
+function readColors() { const cs = getComputedStyle(document.documentElement); VARS.forEach(v => C[v] = cs.getPropertyValue('--' + v).trim()); }
+const cvs = {}; let dpr = 1;
+function setup(id) { const c = $(id); cvs[id] = { c, g: c.getContext('2d'), w: 0, h: 0 }; new ResizeObserver(() => { const r = c.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); Object.assign(cvs[id], { w: r.width, h: r.height }); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }).observe(c.parentElement); }
+['cvA', 'cvB'].forEach(setup);
+function begin(id) { const o = cvs[id]; o.g.setTransform(dpr, 0, 0, dpr, 0, 0); o.g.clearRect(0, 0, o.w, o.h); return o; }
+function arrow(g, x1, y1, x2, y2, col, lw = 2.2) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(9, L * .45);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * hs * .8, y2 - Math.sin(a) * hs * .8); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .45) * hs, y2 - Math.sin(a - .45) * hs); g.lineTo(x2 - Math.cos(a + .45) * hs, y2 - Math.sin(a + .45) * hs); g.closePath(); g.fill();
+}
+function pill(g, txt, x, y, col, align = 'center', size = 12) {
+  g.font = `600 ${size}px ${C['f-ui']}`; const tw = g.measureText(txt).width + 10, h = size + 7;
+  const x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+  g.fillStyle = C.pill; g.beginPath(); g.roundRect ? g.roundRect(x0, y - h / 2, tw, h, 4) : g.rect(x0, y - h / 2, tw, h); g.fill();
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x0 + 5, y + .5);
+}
+function txt(g, s, x, y, col, size = 12, align = 'center', base = 'middle', weight = 500) { g.font = `${weight} ${size}px ${C['f-ui']}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+// 通用坐标系
+function axes(g, W, H, o) {
+  const { x0, x1, y0, y1, L = 46, R = 14, T = 14, B = 30, xl = '', yl = '', xt = null } = o;
+  const pw = W - L - R, ph = H - T - B, X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - (y - y0) / (y1 - y0) * ph;
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.font = `10.5px ${C['f-num']}`; g.fillStyle = C.muted;
+  const ys = niceStep((y1 - y0) / 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(+y.toFixed(2) + '', L - 5, Y(y)); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  if (xt) xt.forEach(([v, s]) => { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(s, X(v), T + ph + 5); });
+  else { const xs = niceStep((x1 - x0) / 6); for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) { g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillText(+x.toFixed(2) + '', X(x), T + ph + 5); } }
+  g.strokeStyle = C.tick; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = C.muted; g.font = `11px ${C['f-ui']}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(yl, L + 5, T + 2);
+  g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(xl, L + pw - 4, T + ph - 3);
+  return { X, Y, L, T, pw, ph };
+}
+function curve(g, fn, a, b, X, Y, col, lw = 2, dash = [], n = 300) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = fn(x); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); } g.stroke(); g.setLineDash([]); }
+
+
+const P = { t: 0, mat10: 0, cl7: false, ty12: 0, th1: 60, B1: 1, gr1: 0, T3: 300, B3: 1, m3: 1, lN3: 28.9, r4: 3.6, T4: 0.5, hh5: 0, TA5: 1.0, TB5: 0.6, mA5: 1.0, mB5: 1.4, sh5: 0, lam6: 1, ion6: 0, mRE6: 7, n7: 6, L7: 1, g7: 1, sh7: 0, Ha8: 3, Hc8: 0.8, Hk8: 1.2, mat9: 0, th9: 0, ar9: 6, ls10: 1068, H10: 0.6, th10: 0, sg10: 50, f11: 0.5, Tc1: 1043, Tc2: 627, T11: 300, sh11: 0, wc11: 0.4, ty12: 0, Hm12: 2, mu12: 200 };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => (+v).toFixed(0);
+const g0 = document.createElement('canvas').getContext('2d');
+function alpha(col, a) { g0.fillStyle = col; const c = g0.fillStyle; if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return c.replace(/rgba?\(([^)]*)\)/, (m, s) => `rgba(${s.split(',').slice(0, 3).join(',')},${a})`); }
+function dot(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function ln(g, x1, y1, x2, y2, col, lw = 1.5, dash = []) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+function poly(g, pts, col, lw = 1.5, close = false, fill = null, dash = []) { if (!pts.length) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (col) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); } }
+const sci = v => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / Math.pow(10, e); return Math.abs(e) < 3 ? (+v.toPrecision(3)) + '' : m.toFixed(2) + '×10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+const kBJ = 1.381e-23, muB = 9.274e-24, mu0 = 4 * PI * 1e-7;
+function sMF(tau) { if (tau >= 1) return 0; if (tau <= 0.001) return 1; let m = 1; for (let i = 0; i < 300; i++) m = Math.tanh(m / tau); return m; }
+function lang(x) { return Math.abs(x) < 1e-3 ? x / 3 : 1 / Math.tanh(x) - 1 / x; }
+// 小箭头(自旋):x,y 为中心,向上 s=+1 向下 s=-1
+function spin(g, x, y, s, L, col) { const a = s > 0 ? [x, y + L / 2, x, y - L / 2] : [x, y - L / 2, x, y + L / 2]; arrow(g, a[0], a[1], a[2], a[3], col, 2.4); }
+const STEPS = [];
+
+/* ===================== ① 磁矩与基本量 ===================== */
+const M1 = { th: 1.0, w: 0, held: true };
+STEPS.push({ tab: ['① 磁矩与基本量', 'm = IS · U = −m·B'], aT: '环形电流 = 磁偶极子:在磁场里受转矩、在梯度场里受净力', aS: '蓝色圆环 = 磁矩 m(箭头沿右手定则)。外场 B 向上。放手后磁矩像小罗盘一样在 U = −mB cosθ 的势阱里摆动并(带阻尼)停在 θ = 0。右图是静磁能曲线', bT: '静磁能 U(θ) = −mB cosθ', bS: 'θ = 0 能量最低(稳定);θ = π 是最高点(不稳定平衡)。转矩 T = m×B 总是把磁矩推向能量低处。点按“放手”看动态',
+  enter() { P.th1 = 60; P.B1 = 1; P.gr1 = 0; M1.th = P.th1 * PI / 180; M1.w = 0; M1.held = true; syncCtl(); },
+  ctl: [['th1', '初始夹角 θ / °', 0, 180, 1, v => v + '°'], ['B1', '磁感应强度 B / T', 0.1, 2, 0.05, f2], ['gr1', '梯度 dB/dx / T·m⁻¹', -5, 5, 0.1, f1]],
+  btn: [['放手', () => { M1.th = P.th1 * PI / 180; M1.w = 0; M1.held = false; }], ['按住', () => { M1.held = true; M1.th = P.th1 * PI / 180; M1.w = 0; }]],
+  tick(dt) { if (M1.held) { M1.th = P.th1 * PI / 180; return; } const k = 40 * P.B1, gm = 2.0; for (let i = 0; i < 6; i++) { const h = dt / 6; M1.w += (-k * Math.sin(M1.th) - gm * M1.w) * h; M1.th += M1.w * h; } },
+  lesson() { const I = 1, S = 1e-4, m = I * S, U = -m * P.B1 * Math.cos(M1.th), Tq = m * P.B1 * Math.sin(M1.th), F = m * P.gr1; return `<h3>① ${T('磁矩')}、磁化强度与磁学基本量(6.1.1;8.1.1)</h3>
+<p>环形电流周围的磁场就像条形磁铁的磁场,所以可以用<b>磁矩 m(磁偶极矩)</b>代替环形电流或条形磁铁:m = IS(6.1),I 为电流、S 为环流包围的面积,方向由右手定则确定。清华教材的说法:磁体的最小基元是小圆形电流(“分子电流”),孤立的磁极是没有的;一个小圆形电流形成的磁场,在较远处的分布与一个电偶极子的电场分布相似,所以它是一个磁偶极子。磁矩只与物体本身有关、与外磁场无关,表征磁性物体磁性的大小。</p>
+<p>磁矩放入磁感应强度 B 的磁场受转矩 T = m×B(6.2),力图使磁矩处于位能最低的方向;静磁能 U = −m·B(6.3),是分析磁体相互作用及在磁场中是否稳定的依据。磁矩在<b>不均匀</b>磁场中还受净力 F_x = −dU/dx = m dB/dx(6.4)。</p>
+<p>真空中 B₀ = μ₀H(6.5),μ₀ = 4π×10⁻⁷ H/m;材料中 B = μH(6.6) = μ₀H + μ₀M = μ₀(H+M)(6.7):B 可看成两部分叠加,材料对自由空间磁场的反应 μ₀H 加材料对磁化引起的附加磁场的反应 μ₀M。${T('磁化强度')} M = Σm/V(6.8),单位 A/m。宏观上 M = χH(6.10),${T('磁化率')} χ 可正可负(M 与 H 同向取正);摩尔磁化率 χ_A = χ_V V,质量磁化率 χ_d = χ/d,三者 χ_A = χ_V = χ_dA_r(6.11)。相对磁导率 μ_r = B/B₀ = μ/μ₀(6.12) = 1 + χ(6.13),μ_r、μ、χ 描写同一现象,知其一就知其余。</p>
+<p>CGS 单位:1 A/m = 4π×10⁻³ Oe(磁场强度),1 A/m = 10⁻³ Gs(磁化强度),1 T = 10⁴ Gs(磁感应强度),χ_CGS = 4πχ_SI,μ_SI = (4π×10⁻⁷ H/m)μ_CGS;CGS 中 B = H + 4πM(6.20),μ = 1 + 4πχ(6.21)。</p>
+<div class="eq">取 I = 1 A、S = 1 cm²:m = ${sci(m)} A·m²。当前 θ = ${f0(M1.th * 180 / PI)}°(B = ${f2(P.B1)} T):U = ${sci(U)} J,转矩 T = ${sci(Tq)} N·m;梯度 ${P.gr1} T/m 时净力 F = m dB/dx = ${sci(F)} N
+电学类比(表 8.1):电场 E、极化强度 P、D = ε₀E + P ↔ 磁场 H、磁化强度 M、B = μ₀(H+M)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.18, th = M1.th; for (let i = 0; i < 9; i++) arrow(g, W * (0.08 + i * 0.105), H * 0.92, W * (0.08 + i * 0.105), H * 0.08, alpha(C.c2, 0.28), 1.6); txt(g, 'B', W * 0.94, H * 0.1, C.c2, 14, 'center'); g.save(); g.translate(cx, cy); g.rotate(th); g.strokeStyle = C.accent; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, R * 0.35, R, 0, 0, TAU); g.stroke(); g.restore(); const mx = Math.sin(th) * R * 1.8, my = -Math.cos(th) * R * 1.8; arrow(g, cx, cy, cx + mx, cy + my, C.gap, 4); txt(g, 'm', cx + mx * 1.12, cy + my * 1.12, C.gap, 15, 'center'); if (Math.abs(P.gr1) > 0.05) { arrow(g, cx - 60, cy, cx - 60 + 40 * Math.sign(P.gr1), cy, C.c3, 3); txt(g, '净力', cx - 60, cy - 12, C.c3, 12, 'center'); } pill(g, `θ = ${f0(th * 180 / PI)}°`, 14, 20, C.muted, 'left', 12.5); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 180, y0: -1.1, y1: 1.1, xl: 'θ / °', yl: 'U / (mB)' }); curve(g, a => -Math.cos(a * PI / 180), 0, 180, ax.X, ax.Y, C.accent, 3, [], 120); dot(g, ax.X(clamp(M1.th * 180 / PI, 0, 180)), ax.Y(-Math.cos(M1.th)), 7, C.c3); txt(g, '稳定', ax.X(4), ax.Y(-1) + 14, C.c2, 12, 'left'); txt(g, '不稳定', ax.X(176), ax.Y(1) + 14, C.gap, 12, 'right'); }
+});
+
+/* ===================== ② 原子磁矩与五类磁性 ===================== */
+const TY2 = [['抗磁', '#4a8', 'dia'], ['顺磁', '#c60', 'para'], ['铁磁', '#a33', 'ferro'], ['反铁磁', '#38a', 'af'], ['亚铁磁', '#852', 'ferri']];
+function Mh2(ty, H) { const x = H; if (ty === 0) return -0.04 * x; if (ty === 1) return 0.1 * x / (1 + 0.1 * Math.abs(x)); if (ty === 2) return Math.tanh(4 * x); if (ty === 3) return 0.05 * x; return 0.55 * Math.tanh(2.2 * x); }
+function chi2(ty, T) { const Tc = 1.0; if (ty === 0) return -0.08; if (ty === 1) return 0.5 / T; if (ty === 2) return T > Tc ? 1.0 / (T - Tc) : NaN; if (ty === 3) return T > 0.6 ? 0.5 / (T + 0.6) : 0.5 / 1.2 * (0.6 + 0.4 * T / 0.6 * 0.0) * T / 0.6 * 0.9 + 0.1 * 0.0; return T > 1.0 ? 0.7 / (T - 0.6) : NaN; }
+STEPS.push({ tab: ['② 原子磁矩 · 五类磁性', 'μ_B · 洪特规则 · M–H'], aT: '五类磁体的磁化曲线 M–H', aS: '抗磁:斜率为负的小直线;顺磁:正的小斜率;铁磁:弱场下即陡升并饱和;反铁磁:很小的正斜率;亚铁磁:像铁磁但饱和值较低。纵向为任意单位,以斜率对比为主', bT: '磁化率随温度 χ(T)', bS: '抗磁 χ 与 T 无关;顺磁 χ = C/T;铁磁 T > T_c 后 χ = C/(T−T_c)(居里–外斯),T_c 以下取饱和值;反铁磁 χ 在奈尔点 T_N 有峰;亚铁磁 T > T_c 后为双曲线型',
+  enter() { P.hh5 = 0; syncCtl(); },
+  ctl: [],
+  btn: TY2.map((t, i) => [t[0], () => { P.sh5 = i; }]),
+  lesson() { const ty = P.sh5 || 0; const info = ['χ ≈ −10⁻⁶–−10⁻⁵;“经典”抗磁体(Cu、Ag、Au、Hg、Zn)χ 不随温度变,反常抗磁体(Bi、Ga、Sb、Sn、In)的 χ 随温度变且大 10–100 倍。电子壳层填满的物质(惰性气体、NaCl、共价键 C/Si/Ge、多数有机物)。在磁场中受微弱斥力。', 'χ ≈ 10⁻³–10⁻⁶ 正值;正常顺磁体 χ ∝ 1/T(Pt、Pd、奥氏体不锈钢、稀土),Li、Na、K、Rb 的 χ 与温度无关。受微弱吸力。', 'χ 是很大的正数且与场成非线性关系;Fe、Co、Ni、Gd、Dy;T > T_c 变顺磁。', 'χ 小的正数;T < T_N 磁化率与场相对晶轴的取向有关;α-Mn、Cr、NiO、MnO。', 'χ 像铁磁但没有那么大;磁铁矿 Fe₃O₄、铁氧体。'][ty]; return `<h3>② 原子磁矩与五类磁性(6.1.2–6.1.3;8.1.2–8.1.3)</h3>
+<p>材料的磁性来源于<b>原子磁矩</b>:电子轨道磁矩 + 电子自旋磁矩 + 原子核磁矩。核磁矩只有电子磁矩的几千分之一,通常略去(核磁矩可用核磁共振 NMR 测量)。电子绕核运动犹如环形电流,轨道磁矩 m_e = iS = (e/2m₀)L(6.14),方向垂直于轨道平面;在场向的分量量子化 m_ez = m_lμ_B(m_l = 0, ±1, …, ±l)(6.15);电子自旋磁矩在场向的分量恰为一个${T('玻尔磁子')}:m_sz = ±μ_B(6.16),μ_B = 9.27×10⁻²⁴ A·m²,是电子磁矩的最小单位。实验证明<b>自旋磁矩比轨道磁矩大得多</b>:晶体中电子的轨道磁矩受晶格场作用,方向不断变化,不能形成合磁矩——称轨道角动量矩和轨道磁矩的“猝灭”。所以物质的磁性主要由自旋磁矩引起。</p>
+<p>原子中所有电子壳层都填满时(球对称),轨道和自旋磁矩各自抵消,原子本征磁矩 m = 0。若有未填满的电子壳层,自旋磁矩不能抵消,原子就有“永久磁矩”。例:铁原子序数 26,电子组态 1s²2s²2p⁶3s²3p⁶3d⁶4s²,除 3d 外都填满;按洪特法则,3d 的 5 条轨道里电子尽量填到不同轨道且自旋平行,所以 5 条轨道中一条填 2 个(自旋反平行),其余 4 条各 1 个且平行,得到 4μ_B。但<b>未填满壳层只是必要条件,不是充分条件</b>:Cu、Cr、V 和除 Gd 及部分重稀土外的稀土元素都有未填满壳层,却不显磁性(需要交换作用,见第④步)。</p>
+<p>按磁化率分五类(图 6.1/8.3):</p>
+<div class="eq">当前显示:${TY2[ty][0]}体 —— ${info}</div>
+<p>铁磁性和亚铁磁性是磁性材料应用的物理基础,主要特点是具有自发磁化、畴结构和磁滞行为;铁磁与亚铁磁统称强磁性材料,加上反铁磁统称磁有序材料;抗磁与顺磁的 χ 绝对值很小,都属弱磁性。陶瓷材料中的绝大多数阴离子(O²⁻、F⁻、Cl⁻、S²⁻、SO₄²⁻、CO₃²⁻……)电子壳层填满,是抗磁性的。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -1, x1: 1, y0: -1.1, y1: 1.1, xl: 'H', yl: 'M' }); TY2.forEach((t, i) => curve(g, h => Mh2(i, h), -1, 1, ax.X, ax.Y, i === (P.sh5 || 0) ? t[1] : alpha(t[1], 0.45), i === (P.sh5 || 0) ? 4 : 1.6, [], 100)); TY2.forEach((t, i) => txt(g, t[0], ax.X(0.98), ax.Y(i === 0 ? -0.1 : i === 1 ? 0.14 : i === 2 ? 1 : i === 3 ? 0.08 : 0.58) - (i === 3 ? 12 : 4), t[1], 12, 'right')); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0.1, x1: 3, y0: -0.2, y1: 2.2, xl: 'T / T_c(任意)', yl: 'χ' }); TY2.forEach((t, i) => { const cur = (T) => { const v = chi2(i, T); return isNaN(v) ? (i === 2 ? 2.2 : 1.9 - 0.0) : Math.min(2.2, v); }; if (i === 3) { curve(g, T => T > 0.6 ? 0.5 / (T + 0.0) * 0.6 / 0.6 * (0.6 / 0.6) : 0.5 * (0.2 + 0.8 * T / 0.6) / 0.6, 0.1, 3, ax.X, ax.Y, i === (P.sh5 || 0) ? t[1] : alpha(t[1], 0.45), i === (P.sh5 || 0) ? 4 : 1.6, [], 100); return; } curve(g, cur, 0.1, 3, ax.X, ax.Y, i === (P.sh5 || 0) ? t[1] : alpha(t[1], 0.45), i === (P.sh5 || 0) ? 4 : 1.6, [], 100); }); ln(g, ax.X(1), ax.T, ax.X(1), ax.T + ax.ph, alpha(C.muted, 0.6), 1, [4, 3]); txt(g, 'T_c', ax.X(1) + 3, ax.T + 12, C.muted, 11.5, 'left'); ln(g, ax.X(0.6), ax.T, ax.X(0.6), ax.T + ax.ph, alpha(C.muted, 0.6), 1, [4, 3]); txt(g, 'T_N', ax.X(0.6) - 3, ax.T + 12, C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ③ 抗磁与顺磁 ===================== */
+const PM3 = { N: 90, th: [], ph: [], cs: 0 };
+function initPM3() { PM3.th = []; PM3.ph = []; for (let i = 0; i < PM3.N; i++) { PM3.th.push(Math.acos(2 * Math.random() - 1)); PM3.ph.push(Math.random() * TAU); } PM3.cs = 0; }
+function xPM3() { return 0.6717 * P.m3 * P.B3 / P.T3 * 500; }  // 为了看得见,乘 500 倍放大(见页面说明)
+function stepPM3() { const x = xPM3(); for (let k = 0; k < 80; k++) { const i = (Math.random() * PM3.N) | 0, c2 = 2 * Math.random() - 1, dE = -x * (c2 - Math.cos(PM3.th[i])); if (dE <= 0 || Math.random() < Math.exp(-dE)) { PM3.th[i] = Math.acos(c2); PM3.ph[i] = Math.random() * TAU; } } let s = 0; for (let i = 0; i < PM3.N; i++) s += Math.cos(PM3.th[i]); PM3.cs = PM3.cs * 0.9 + 0.1 * s / PM3.N; }
+STEPS.push({ tab: ['③ 抗磁与顺磁', 'χ = C/T(居里定律)'], aT: '顺磁体:磁场使原子磁矩趋向有序,热运动使它混乱', aS: '每个小箭头是一个原子磁矩(场向上)。蒙特卡罗按玻尔兹曼分布更新。为了让现象看得见,模拟里 μB/kT 被放大了 500 倍,真实顺磁体在 1 T、300 K 下取向度只有千分之几', bT: '朗之万函数与居里定律', bS: '左:⟨cosθ⟩ = L(x),x = mB/kT;弱场线性段的斜率 → 居里定律 χ = nμ₀m²/3kT。右下:χ·T = C 为常数',
+  enter() { P.T3 = 300; P.B3 = 1; P.m3 = 1; P.lN3 = 28.9; initPM3(); syncCtl(); },
+  ctl: [['B3', '磁感应强度 B / T', 0, 10, 0.05, f2], ['T3', '温度 T / K', 4, 1000, 1, v => v + ' K'], ['m3', '原子磁矩 m / μ_B', 0.5, 8, 0.1, f1], ['lN3', '原子数密度 lg n / m⁻³', 27, 29.5, 0.05, v => '10^' + v]],
+  btn: [['重置', () => initPM3()]],
+  tick(dt) { stepPM3(); },
+  lesson() { const x = 0.6717 * P.m3 * P.B3 / P.T3, n = Math.pow(10, P.lN3), M = n * P.m3 * muB * lang(x), chi = n * mu0 * Math.pow(P.m3 * muB, 2) / (3 * kBJ * P.T3), Bsat = kBJ * P.T3 / (P.m3 * muB); return `<h3>③ ${T('抗磁性')}与${T('顺磁性')}(6.1.3;8.1.3)</h3>
+<p><b>抗磁性</b>来源于电子轨道运动:外场使电子轨道改变,按楞次定律感生一个与外场反向的磁矩,表现为抗磁。理论上任何物质都有抗磁效应,但只有电子壳层全部填满的物质,抗磁性才显示出来,否则被其他磁性掩盖。抗磁性物质的原子没有永久磁矩,χ 很小(约 −10⁻⁵ 或 −10⁻⁶)、为负值。周期表前 18 个元素主要表现为抗磁性,陶瓷的阴离子几乎全是抗磁的。</p>
+<p><b>顺磁性</b>来源于原子的固有磁矩不为零:奇数个电子的原子或点阵缺陷,或内壳层未填满(过渡族 d 壳层、稀土 f 壳层)。无外场时,原子在不停地热振动(10¹²–10¹⁵ Hz),磁矩混乱取向,宏观 M = 0。加场后,磁场使磁矩与场夹角 θ 减小,温度使磁矩混乱;当能量 U = −mB₀cosθ 的降低能补偿热运动能量时磁矩才一致排列,此时 kT = mB₀,即 B₀ = kT/m(6.18)。对 m = 1μ_B、T = ${P.T3} K:B₀ = ${f0(Bsat)} T——所以顺磁物质“十分难磁化”。经典统计得到单位体积的金属顺磁磁化率 χ = M/H = nμ₀m²/3kT = C/T(6.19),即<b>居里定律</b>,C = nμ₀m²/3k 与原子磁矩有关,通过测 χ–T 可求原子磁矩。顺磁体的 χ 约是抗磁体的 1–10³ 倍,所以顺磁体中抗磁性被掩盖。大多数物质是顺磁体,例如室温下的稀土金属、居里点以上的铁钴镍,Li、Na、K、Ti、Al、V 以及过渡族金属的盐。</p>
+<div class="eq">x = mB/kT = ${sci(x)}(真实值)→ ⟨cosθ⟩ = L(x) = ${sci(lang(x))};M = n m⟨cosθ⟩ = <b>${sci(M)} A/m</b>(模拟里 x 放大 500 倍:${f2(PM3.cs)})
+χ = nμ₀m²/3kT = <b>${sci(chi)}</b>;χ·T = C = ${sci(chi * P.T3)} K</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cols = 10, rows = Math.ceil(PM3.N / cols); for (let i = 0; i < PM3.N; i++) { const c = i % cols, r = (i / cols) | 0, x = 40 + c * (W - 80) / (cols - 1), y = 36 + r * (H - 90) / Math.max(1, rows - 1), th = PM3.th[i], ph = PM3.ph[i], ang = Math.atan2(Math.sin(th) * Math.cos(ph), Math.cos(th)); const dx = Math.sin(ang) * 11, dy = -Math.cos(ang) * 11; arrow(g, x - dx, y - dy, x + dx, y + dy, C.accent, 2.2); } arrow(g, W - 20, H - 24, W - 20, 24, alpha(C.c2, 0.7), 3); txt(g, 'B', W - 20, 16, C.c2, 13, 'center'); pill(g, `⟨cosθ⟩ = ${f2(PM3.cs)}`, 14, H - 16, C.c3, 'left', 12.5); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 6, y0: 0, y1: 1.05, xl: 'x = mB/kT', yl: '⟨cosθ⟩' }); curve(g, x => lang(x), 0, 6, ax.X, ax.Y, C.accent, 3.2, [], 120); curve(g, x => Math.min(1, x / 3), 0, 6, ax.X, ax.Y, alpha(C.muted, 0.8), 1.5, [5, 3], 40); const xr = xPM3(); dot(g, ax.X(clamp(xr, 0, 6)), ax.Y(lang(xr)), 7, C.c3); txt(g, '灰虚线 = x/3 (居里定律)', ax.X(5.9), ax.Y(0.12), C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ④ 交换作用与自发磁化 ===================== */
+const NX4 = 24, NY4 = 14, IS4 = { s: new Int8Array(NX4 * NY4), M: 0, Ms: 0 };
+function initIS4() { for (let i = 0; i < NX4 * NY4; i++) IS4.s[i] = Math.random() < 0.5 ? 1 : -1; }
+function Jbs(x) { const d = x - 3; return d * Math.exp(-1.7 * Math.abs(d)) * 2.2; }
+function stepIS4() { const J = Jbs(P.r4), Tk = Math.max(0.05, P.T4 * 2 * Math.max(Math.abs(J), 0.05) * 2.27 / 1.0 * 0.5 + (Math.abs(J) < 0.02 ? 1 : 0)); for (let k = 0; k < 500; k++) { const x = (Math.random() * NX4) | 0, y = (Math.random() * NY4) | 0, i = y * NX4 + x, s = IS4.s[i], nb = IS4.s[y * NX4 + (x + 1) % NX4] + IS4.s[y * NX4 + (x + NX4 - 1) % NX4] + IS4.s[((y + 1) % NY4) * NX4 + x] + IS4.s[((y + NY4 - 1) % NY4) * NX4 + x]; const dE = 2 * s * J * nb; if (dE <= 0 || Math.random() < Math.exp(-dE / Tk)) IS4.s[i] = -s; } let M = 0, Ms = 0; for (let y = 0; y < NY4; y++) for (let x = 0; x < NX4; x++) { const s = IS4.s[y * NX4 + x]; M += s; Ms += s * (((x + y) & 1) ? -1 : 1); } IS4.M = M / (NX4 * NY4); IS4.Ms = Ms / (NX4 * NY4); }
+const MET4 = [['Cr', 2.6], ['Mn', 2.9], ['Fe', 3.26], ['Co', 3.64], ['Ni', 3.94]];
+STEPS.push({ tab: ['④ 交换作用与自发磁化', 'J>0 铁磁 · J<0 反铁磁'], aT: '二维 Ising 晶格:交换积分 J 的符号决定相邻磁矩平行还是反平行', aS: '橙 = 向上,蓝 = 向下。R_ab/r > 3 时 J > 0:低温下整片同向(铁磁);R_ab/r < 3 时 J < 0:棋盘式反平行(反铁磁);J ≈ 0:顺磁无序。温度越低越整齐', bT: '斯莱特–贝特曲线:J 与 R_ab/r 的关系(示意)', bS: 'R_ab 是原子间距,r 是 3d 轨道半径。曲线在 R_ab/r = 3 变号,约 3.6 附近最大。点 = 铁、钴、镍、锰、铬的大致位置(示意,取自书中趋势)。形状为 (x−3)e^(−1.7|x−3|)',
+  enter() { P.r4 = 3.6; P.T4 = 0.5; initIS4(); syncCtl(); },
+  ctl: [['r4', '原子间距/轨道半径 R_ab/r', 2.2, 5, 0.01, f2], ['T4', '温度(相对 |J|)', 0.05, 2, 0.01, f2]],
+  btn: [['重置随机', () => initIS4()], ...MET4.map(m => [m[0], () => { P.r4 = m[1]; syncCtl(); }])],
+  tick(dt) { stepIS4(); },
+  lesson() { const J = Jbs(P.r4); return `<h3>④ ${T('交换作用')}与自发磁化(6.3.1;8.1.2)</h3>
+<p>1907 年外斯提出铁磁性假说:①铁磁物质内部存在很强的“<b>分子场</b>”,使原子磁矩趋于同向平行排列,即自发磁化至饱和;②铁磁体自发磁化分成若干小区域(${T('磁畴')}),各畴磁化方向不同、磁性互相抵消,所以大块铁磁体对外不显磁性。铁磁性的磁化过程(又称感磁、充磁)只是把物质本身的磁性<b>显示</b>出来,不是外界给物质提供磁性。</p>
+<p><b>铁磁性产生的原因</b>:自发磁化的根源是原子(正离子)磁矩,起主要作用的是电子自旋磁矩。<b>条件一</b>:原子内要有未填满的电子壳层(如 Fe 的 3d 有 4 个空位、Co 有 3 个、Ni 有 2 个,同向排列理论磁矩 4、3、2 μ_B)。但 Mn 的 3d 有 5 个空位却不是铁磁性元素,所以还有<b>条件二</b>:形成晶体时原子间的键合要对铁磁性有利。原子相互接近时电子云重叠、电子交换位置,产生${T('交换作用')}(交换能 E_ex 与交换积分 J 有关)。量子力学表明:交换积分 A(清华记 J)<b>为正</b>时相邻原子磁矩同向平行(自发磁化,铁磁性),<b>为负</b>时反向平行(反铁磁)。这相互作用的本质仍是静电力迫使自旋平行,效果像强磁场一样——外斯分子场由此得名。交换积分强烈依赖原子核间距 R_ab:只有 R_ab/r > 3 时才可能为正,Fe、Co、Ni 和某些稀土满足;Cr、Mn 的 A 为负、不是铁磁性金属,但合金化改变点阵常数使 R_ab/r > 3,就可得到铁磁性合金(例如 Mn 的晶格常数 0.258 nm 而 MnAs、MnSb 为 0.285、0.289 nm,所以后者铁磁)。</p>
+<p>温度对铁磁性的影响:温度升高原子间距加大,降低交换作用,同时热运动破坏磁矩有序,M_s 下降,直到居里点以上自发磁矩消失,铁磁体变为顺磁体。</p>
+<p>清华教材把交换作用分三种:<b>直接交换</b>(金属中大量存在的巡游电子的直接交换,由斯莱特–贝特曲线表示,J 取正值时自旋平行最低);<b>${T('超交换作用')}</b>(氧化物中被氧离子隔开的金属离子,经氧的 2p 电子“激发”实现:以 Fe³⁺–O²⁻–Fe³⁺ 为例,氧给一个 2p 电子到相邻 Fe³⁺ 成激发态,氧上剩下的未成对电子与另一侧 Fe³⁺ 的 d 电子反平行,于是两侧 Fe 磁矩反平行;3d 壳层少于半满为正相互作用,半满或多于半满(如 Fe³⁺)为负;金属–氧–金属夹角 180° 最强、90° 最弱,所以尖晶石里 A–B 作用最强、A–A 最弱、B–B 居中);<b>${T('双重交换')}</b>(同一元素不同价态的离子,如磁铁矿的 Fe²⁺ 与 Fe³⁺,经氧的电子跳跃,只有助于正的相互作用)。</p>
+<div class="eq">R_ab/r = ${f2(P.r4)} → J ∝ ${f2(J)} → ${J > 0.05 ? '<b>铁磁</b>(平行)' : J < -0.05 ? '<b>反铁磁</b>(棋盘反平行)' : '<b>J ≈ 0:顺磁</b>'};模拟:M = ${f2(IS4.M)},交错磁化 M_st = ${f2(IS4.Ms)}</div>
+<p>小结(清华):原子的磁性来源于电子的自旋和轨道运动;原子内具有未被充满的电子壳层是原子具有磁性的必要条件;电子的交换作用是原子具有磁性的重要条件。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cw = (W - 20) / NX4, ch = (H - 20) / NY4; for (let y = 0; y < NY4; y++) for (let x = 0; x < NX4; x++) { g.fillStyle = IS4.s[y * NX4 + x] > 0 ? alpha(C.c3, 0.75) : alpha(C.accent, 0.75); g.fillRect(10 + x * cw, 10 + y * ch, cw - 1, ch - 1); } pill(g, `M = ${f2(IS4.M)}   M_st = ${f2(IS4.Ms)}`, 14, H - 14, C.ink, 'left', 12.5); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 2.2, x1: 5, y0: -1.2, y1: 1.5, xl: 'R_ab / r', yl: 'J(相对)' }); curve(g, Jbs, 2.2, 5, ax.X, ax.Y, C.accent, 3.2, [], 140); ln(g, ax.L, ax.Y(0), ax.L + ax.pw, ax.Y(0), alpha(C.muted, 0.7), 1); ln(g, ax.X(3), ax.T, ax.X(3), ax.T + ax.ph, alpha(C.muted, 0.7), 1.2, [5, 3]); txt(g, 'R_ab/r = 3', ax.X(3) + 3, ax.T + 12, C.muted, 11.5, 'left'); MET4.forEach(m => { dot(g, ax.X(m[1]), ax.Y(Jbs(m[1])), 5, Jbs(m[1]) > 0 ? C.c3 : C.accent); txt(g, m[0], ax.X(m[1]), ax.Y(Jbs(m[1])) - 9, C.ink, 12, 'center'); }); dot(g, ax.X(P.r4), ax.Y(Jbs(P.r4)), 8, 'rgba(0,0,0,0)'); g.strokeStyle = C.gap; g.lineWidth = 2.5; g.beginPath(); g.arc(ax.X(P.r4), ax.Y(Jbs(P.r4)), 9, 0, TAU); g.stroke(); }
+});
+
+/* ===================== ⑤ 反铁磁与亚铁磁 ===================== */
+const SP5 = { rows: [[], [], []], T: 0 };
+function initSP5() { SP5.rows = [Array(14).fill(1), Array.from({ length: 14 }, (_, i) => i % 2 ? -1 : 1), Array.from({ length: 14 }, (_, i) => i % 2 ? -1 : 1)]; }
+STEPS.push({ tab: ['⑤ 反铁磁 · 亚铁磁', '奈尔点 · 补偿点'], aT: '三种磁有序的自旋排列', aS: '铁磁:全平行;反铁磁:大小相同、反平行,总磁矩为零;亚铁磁:两套次晶格的磁矩大小不等(大箭头 B 位、小箭头 A 位),差值为净磁矩。温度升高热扰动翻转自旋(闪动)', bT: '亚铁磁体的次晶格磁化强度与净 M(T) / 反铁磁 χ(T)', bS: '“M(T)”:蓝 = A 次晶格,橙 = B 次晶格,黑 = 净值 M_B − M_A;两者对温度反应不同,可出现 M = 0 的补偿温度。“χ(T)”:反铁磁 χ 在奈尔点 T_N 最大,上方服从 χ = C/(T+Θ)',
+  enter() { P.TA5 = 1.0; P.TB5 = 0.6; P.mA5 = 1.0; P.mB5 = 1.4; P.sh5 = 0; initSP5(); syncCtl(); },
+  ctl: [['T4', '温度 T(相对 T_c)', 0.02, 1.5, 0.01, f2], ['mA5', 'A 次晶格 M₀', 0.5, 3, 0.05, f2], ['mB5', 'B 次晶格 M₀', 0.5, 3, 0.05, f2], ['TB5', 'B 次晶格 T_c', 0.2, 1.4, 0.02, f2]],
+  btn: [['显示 M(T)', () => { P.hh5 = 0; }], ['显示反铁磁 χ(T)', () => { P.hh5 = 1; }]],
+  tick(dt) { const Tr = P.T4, pf = Tr < 1 ? Math.max(0.005, 0.4 * Tr * Tr) * 0.5 : 0.5; for (let r = 0; r < 3; r++) for (let i = 0; i < 14; i++) if (Math.random() < pf * 0.06) SP5.rows[r][i] *= -1; },
+  lesson() { const t = P.T4, MA = P.mA5 * sMF(t / P.TA5), MB = P.mB5 * sMF(t / P.TB5), net = MB - MA; return `<h3>⑤ ${T('反铁磁性')}与${T('亚铁磁性')}(6.3.1;8.1.3)</h3>
+<p>交换积分 A > 0 时相邻原子磁矩平行排列能量最低,自发磁化强度 M_s ≠ 0,即铁磁性。若<b>交换积分 A < 0,原子磁矩反平行排列最低</b>;如果相邻原子磁矩相等,反平行排列使磁矩相互抵消,自发磁化强度为零,这就是反铁磁性。纯金属 α-Mn、Cr,金属氧化物 MnO、Cr₂O₃、CuO、NiO 属此。无论什么温度下都观察不到任何自发磁化现象,宏观上表现为顺磁性,χ 相当于强顺磁物质的数量级:温度很高时 χ 很小,降低温度 χ 逐渐增大,到某温度升到最大值,再降低又减小,T → 0 时 χ 趋于定值。χ 最大点的温度称${T('奈尔点')} T_N。T > T_N 服从居里–外斯定律 χ = C/(T+Θ)(Θ ≈ T_N),注意铁磁变顺磁后 χ = C/(T−T_c),T_c 前面是减号。解释:极低温下相邻原子自旋完全反向,磁矩几乎完全抵消,χ ≈ 0;温度上升使自旋反向的作用减弱,χ 增加;到奈尔点热运动影响大,反铁磁体与顺磁体行为相同。奈尔点附近普遍存在热膨胀、电阻、比热、弹性等反常现象,所以 Fe–Mn 合金正被研究作恒弹性材料。MnO 的反铁磁结构由中子衍射测得:某一(111)面上的 Mn²⁺ 自旋同向,相邻(111)面反向;决定交换的 Mn–O–Mn 夹角 180° 时最强,所以是氧的<b>超交换</b>起作用。</p>
+<p>${T('亚铁磁性')}由磁矩大小不同的两种离子(或原子)组成:相同磁性的离子磁矩同向平行排列,不同磁性的离子磁矩反向平行;两种磁矩不相等,反平行的磁矩不能抵消,差值就表现为宏观磁矩。绝大部分是金属氧化物,即铁氧体(磁性瓷),按导电性属于半导体,但常作磁介质;不易导电、电阻率高,可用于高频磁化过程。例如伏铁矿型氧化物 Fe₁₊ₓTi₁₋ₓO₃ 就是反铁磁性的 α-Fe₂O₃ 和 FeTi O₃ 的固溶体,0.5 < x < 1 范围内出现强烈的亚铁磁性。每个次晶格磁化强度随温度的下降不同,若开始 M_B > M_A,在某一温度净磁化强度 M = 0,称<b>补偿温度 T_comp</b>,这个效应用在磁光记录中。</p>
+<div class="eq">T/T_c = ${f2(t)}:M_A = ${f2(MA)},M_B = ${f2(MB)} → 净 M = M_B − M_A = <b>${f2(net)}</b>${net * (P.mB5 - P.mA5) < 0 && t < 1 ? '(已越过补偿点,方向反了)' : ''}(次晶格 M(T) 用外斯平均场 m = tanh(mT_c/T) 示意)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, labs = ['铁磁', '反铁磁', '亚铁磁'], cols = [C.c3, C.accent, C.gap]; for (let r = 0; r < 3; r++) { const y = H * (0.2 + r * 0.3); txt(g, labs[r], 8, y, cols[r], 13, 'left'); let net = 0; for (let i = 0; i < 14; i++) { const x = 76 + i * (W - 110) / 13, s = SP5.rows[r][i]; const L = r === 2 ? (i % 2 ? 40 * P.mB5 / 1.4 : 40 * P.mA5 / 1.4) : 36; spin(g, x, y, s, L, cols[r]); net += s * (r === 2 ? (i % 2 ? P.mB5 : P.mA5) : 1); } txt(g, `净 ${f1(net)}`, W - 6, y - 24, C.muted, 11.5, 'right'); } },
+  drawB(o) { const g = o.g, W = o.w, H = o.h; if (P.hh5) { const ax = axes(g, W, H, { x0: 0, x1: 2.5, y0: 0, y1: 1.2, xl: 'T/T_N', yl: 'χ(任意)' }); curve(g, t => t > 1 ? 1.0 / (t + 0.0) * 1.0 / (1 + 0) * 1.0 / 1 * (1 / (1.0 + 0)) * 1 : 0.55 + 0.45 * t * t, 0, 2.5, ax.X, ax.Y, C.accent, 3.4, [], 200); curve(g, t => 1 / (t + 1) * 2 > 1.2 ? 1.2 : 1 / (t + 1) * 2, 0, 2.5, ax.X, ax.Y, alpha(C.muted, 0.7), 1.4, [5, 3], 60); ln(g, ax.X(1), ax.T, ax.X(1), ax.T + ax.ph, alpha(C.c3, 0.8), 1.4, [5, 3]); txt(g, 'T_N 奈尔点', ax.X(1) + 3, ax.T + 14, C.c3, 12, 'left'); txt(g, '灰虚线:χ = C/(T+Θ),Θ ≈ T_N', ax.X(2.45), ax.Y(0.2), C.muted, 11.5, 'right'); return; } const ax = axes(g, W, H, { x0: 0, x1: 1.5, y0: -1.5, y1: 3.2, xl: 'T/T_c(A)', yl: 'M(任意)' }); curve(g, t => P.mA5 * sMF(t / P.TA5), 0, 1.5, ax.X, ax.Y, alpha(C.accent, 0.8), 2, [], 150); curve(g, t => P.mB5 * sMF(t / P.TB5), 0, 1.5, ax.X, ax.Y, alpha(C.c3, 0.9), 2, [], 150); curve(g, t => P.mB5 * sMF(t / P.TB5) - P.mA5 * sMF(t / P.TA5), 0, 1.5, ax.X, ax.Y, C.ink, 3.4, [], 150); ln(g, ax.L, ax.Y(0), ax.L + ax.pw, ax.Y(0), alpha(C.muted, 0.7), 1); dot(g, ax.X(P.T4), ax.Y(P.mB5 * sMF(P.T4 / P.TB5) - P.mA5 * sMF(P.T4 / P.TA5)), 7, C.gap); txt(g, '黑:净 M;蓝 A,橙 B', ax.L + 6, ax.T + 12, C.muted, 11.5, 'left'); }
+});
+
+/* ===================== ⑥ 铁氧体 ===================== */
+const ION6 = [['Fe²⁺(磁铁矿 Fe₃O₄)', 4], ['Mn²⁺', 5], ['Ni²⁺', 2], ['Co²⁺', 3], ['Cu²⁺', 1], ['Mg²⁺', 0], ['Zn²⁺', 0]];
+STEPS.push({ tab: ['⑥ 铁氧体与磁矩', '尖晶石 · 石榴石 · 磁铅石'], aT: '尖晶石晶胞的 A 位(四面体)与 B 位(八面体):A 与 B 反平行', aS: '上排:A 位(8 个,画 4 个示意);下排:B 位(16 个,画 8 个)。A 位自旋向上、B 位自旋向下(超交换使 A–B 反平行);箭头长短 = 离子磁矩。λ = 反型度:Fe³⁺ 占 A 位的比例。λ = 0 正型,λ = 1 全反型', bT: '每个分子式的净磁矩(玻尔磁子数)', bS: '净磁矩 = |m_B − m_A|。λ = 1(全反型)时 = m(M²⁺)。当二价离子是 Zn²⁺(正型,A 位无磁矩)时 A–B 作用很弱,B–B 反铁磁 → 总磁矩为 0,ZnFe₂O₄ 是反铁磁',
+  enter() { P.lam6 = 1; P.ion6 = 0; P.mRE6 = 7; syncCtl(); },
+  ctl: [['lam6', '反型度 λ(Fe³⁺ 在 A 位的比例)', 0, 1, 0.01, f2], ['mRE6', '稀土石榴石:稀土离子磁矩 / μ_B', 0, 10, 0.1, f1]],
+  btn: ION6.map((ion, i) => [ion[0].replace(/\(.*\)/, ''), () => { P.ion6 = i; }]),
+  lesson() { const mM = ION6[P.ion6][1], mFe = 5, lam = P.lam6, mA = (1 - lam) * mM + lam * mFe, mB = lam * mM + (2 - lam) * mFe; let net = Math.abs(mB - mA), note = ''; if (mA < 0.5 && lam < 0.5) { net = 0; note = '(A 位基本无磁矩 → B–B 反铁磁 → 总磁矩 0)'; } const mc = P.mRE6, gar = Math.abs(3 * mc - (3 * 5 - 2 * 5)); return `<h3>⑥ ${T('铁氧体')}:尖晶石、石榴石、磁铅石(8.3)</h3>
+<p>铁氧体是含铁酸盐的陶瓷磁性材料,属亚铁磁性(铁氧体磁性):它们一般是多种金属氧化物复合而成,磁性来自两种不同的磁矩,一种磁矩在一个方向整齐排列,另一种在相反方向排列,二者大小不等,磁矩之差产生自发磁化。按结构分有尖晶石型、石榴石型、磁铅石型、钙钛矿型、钛铁矿型和钨青铜型六种,重要的是前三种。电阻率约 10²–10⁶ Ω·m,属半导体范畴。</p>
+<p><b>${T('尖晶石')}型</b> M²⁺O·Fe₂³⁺O₃,M²⁺ 可以是 Fe²⁺、Ni²⁺、Mg²⁺ 等。氧离子近似密堆立方,通常把氧四面体空隙叫 <b>A 位</b>、八面体空隙叫 <b>B 位</b>。二价离子都在 A 位、三价在 B 位,称正尖晶石(如 ZnFe₂O₄);二价离子占 B 位,三价离子占 A 位及其余 B 位,称<b>反尖晶石</b>,几乎所有亚铁磁尖晶石都是反型的(较大的二价离子倾向占较大的八面体位置)。离子出现于反型的程度取决于热处理条件:提高温度会使离子激发到反型位置;制备 CuFe₂O₄ 一类铁氧体必须把反型结构从高温淬火才能保留。奈尔的解释:A 位和 B 位离子的磁矩反平行,二者不能完全抵消(离子磁矩大小不等、占位数目也不同),保留剩余磁矩,即亚铁磁性。例如<b>磁铁矿 Fe₃O₄</b>(反尖晶石):8 个 Fe²⁺ 占 8 个 B 位,16 个 Fe³⁺ 中 8 个占 A 位、8 个占 B 位;Fe³⁺ 一半在 A、一半在 B,反平行抵消;剩 B 位的 Fe²⁺(3d⁶,其中一对电子占同一轨道抵消,4 个平行)→ 4μ_B,实验 4.2μ_B,与理论相当接近。起作用的是氧的<b>超交换</b>:A–B 作用最强(夹角近 180°、距离近)、反向平行;A–A 最弱、B–B 居中。当 A 或 B 位离子没有磁矩时 A–B 作用非常弱,例如锌铁氧体 ZnFe₂O₄ 是正尖晶石,Zn²⁺ 磁矩为 0,B 位上 Fe³⁺ 总磁矩也必为 0,B–B 之间反铁磁。</p>
+<p><b>石榴石型</b> M₃Fe₂(a)Fe₃(d)O₁₂(M 为稀土或钇三价,c 位 12 面体;a 位八面体;d 位四面体),a 与 d 的磁矩反平行,c 与 d 反平行。设每个 Fe³⁺ 磁矩 5μ_B,净磁矩 = |3m_c − (3·5 − 2·5)|。<b>磁铅石型</b> BaFe₁₂O₁₉(六方晶系,氧离子六方密堆与立方交替的 ABABCA… 层,含 Ba²⁺ 2 个、O²⁻ 38 个、Fe³⁺ 24 个,即每个晶胞 2 个分子),磁晶各向异性高,适合做永磁。</p>
+<div class="eq">${ION6[P.ion6][0]}(m = ${mM}μ_B),λ = ${f2(lam)}:A 位 m_A = ${f2(mA)},B 位 m_B = ${f2(mB)} → 净磁矩 = <b>${f2(net)} μ_B</b> ${note}
+石榴石示意:稀土 m_c = ${f1(mc)}μ_B → |3m_c − 5| = ${f1(gar)}μ_B(YIG:m_c = 0 → 5μ_B)
+书后习题 1 的算法:Cd_xFe_{3−x}O₄(Cd 保持正型占 A 位,Fe₃O₄ 反型):B 位 Fe²⁺+Fe³⁺ = 4+5 = 9,A 位 Fe³⁺ = 5(1−x) → μ = 9 − 5(1−x) = 4 + 5x(把 B–B 作用忽略),x = 0 时 4μ_B</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, lam = P.lam6, mM = ION6[P.ion6][1], nA = 6, nB = 12; txt(g, 'A 位(四面体)', 8, H * 0.2, C.c2, 13, 'left'); txt(g, 'B 位(八面体)', 8, H * 0.6, C.c3, 13, 'left'); for (let i = 0; i < nA; i++) { const isFe = i < Math.round(lam * nA), m = isFe ? 5 : mM, x = 120 + i * (W - 150) / (nA - 1); dot(g, x, H * 0.2, 14, isFe ? alpha(C.gap, 0.35) : alpha(C.accent, 0.35)); spin(g, x, H * 0.2, 1, Math.max(4, m * 7), isFe ? C.gap : C.accent); txt(g, isFe ? 'Fe³⁺' : 'M²⁺', x, H * 0.2 + 28, C.muted, 11, 'center'); } for (let i = 0; i < nB; i++) { const nM = Math.round(lam * nB / 2), isM = i < nM, m = isM ? mM : 5, x = 120 + i * (W - 150) / (nB - 1); dot(g, x, H * 0.6, 12, isM ? alpha(C.accent, 0.35) : alpha(C.gap, 0.35)); spin(g, x, H * 0.6, -1, Math.max(4, m * 7), isM ? C.accent : C.gap); txt(g, isM ? 'M²⁺' : 'Fe³⁺', x, H * 0.6 + 26, C.muted, 10.5, 'center'); } txt(g, '蓝:Fe³⁺(5μ_B);橙:M²⁺', W - 8, H - 10, C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 1, y0: 0, y1: 10.5, xl: '反型度 λ', yl: '净磁矩 / μ_B' }); ION6.forEach((ion, i) => { const mM = ion[1]; curve(g, lam => { const mA = (1 - lam) * mM + lam * 5, mB = lam * mM + (2 - lam) * 5; return (mA < 0.5 && lam < 0.5) ? 0 : Math.abs(mB - mA); }, 0, 1, ax.X, ax.Y, i === P.ion6 ? C.accent : alpha(C.muted, 0.4), i === P.ion6 ? 3.4 : 1.2, [], 60); }); const mM = ION6[P.ion6][1], lam = P.lam6, mA = (1 - lam) * mM + lam * 5, mB = lam * mM + (2 - lam) * 5; dot(g, ax.X(lam), ax.Y((mA < 0.5 && lam < 0.5) ? 0 : Math.abs(mB - mA)), 7, C.c3); }
+});
+
+/* ===================== ⑦ 磁畴与畴壁 ===================== */
+function Etot7(n) { const A = 40 * P.L7, B = 2.0 * P.g7; return A / n + B * n; }
+STEPS.push({ tab: ['⑦ 磁畴与畴壁', '退磁能 ↔ 畴壁能'], aT: '为什么要分畴:减少退磁场能;为什么不无限分:畴壁要花能量', aS: '条纹 = 磁畴(上/下),端面处的“磁极”产生退磁场;畴数 n 增加,退磁能 ∝ 1/n 下降,畴壁能 ∝ n 上升;选“封闭畴”时,端面处出现三角形封闭畴,磁通闭合,退磁能降为零', bT: '总能量 E(n) = A/n + Bn 与畴壁内的转向', bS: '“E–n”:最低点 n_opt = √(A/B),样品越大、畴壁能越小,畴越多。“畴壁”:布洛赫壁里磁矩逐步转向;壁能 W(δ) = 交换能(∝1/δ)+ 各向异性能(∝δ),最小处对应平衡壁厚 N₀',
+  enter() { P.n7 = 6; P.L7 = 1; P.g7 = 1; P.sh7 = 0; syncCtl(); },
+  ctl: [['n7', '畴数目 n', 1, 24, 1, f0], ['L7', '样品尺寸(相对)', 0.2, 4, 0.05, f2], ['g7', '畴壁能(相对)', 0.2, 4, 0.05, f2]],
+  btn: [['显示 E(n)', () => { P.sh7 = 0; }], ['显示畴壁转向', () => { P.sh7 = 1; }], ['加封闭畴(开/关)', () => { P.cl7 = !P.cl7; }]],
+  lesson() { const n = P.n7, A = 40 * P.L7, B = 2.0 * P.g7, nopt = Math.sqrt(A / B); return `<h3>⑦ ${T('磁畴')}与${T('畴壁')}(6.3.1.3;8.2.1)</h3>
+<p>外斯假说认为自发磁化以小区域磁畴存在,各畴磁化方向不同,所以大块磁铁对外不显磁性。畴结构已被实验观察证实:大而长的叫<b>主畴</b>,其自发磁化方向必定沿晶体易磁化方向;小而短的叫<b>副畴</b>,方向不一定是易磁化方向。每个磁畴大约含 10¹⁵ 个原子,尺寸量级约 10⁻⁹ cm³;相邻磁畴的界限叫畴壁,分 180° 壁和 90° 壁两种。畴壁是个有厚度的过渡区:磁矩不是突然而是逐渐转向,若过渡区内磁矩都平行于壁面,称<b>布洛赫(Bloch)壁</b>,铁中约 300 个点阵常数厚(约 10⁻⁵ cm 量级)。</p>
+<p><b>畴壁能</b>:畴壁里磁矩逐渐转向比突然转向的交换能小,但仍比同向排列的交换能大;只考虑降低交换能 E_ex 则壁越厚越好,但磁矩逐渐转向使原子磁矩偏离易磁化方向,磁晶各向异性能 E_k 增加,倾向于使畴壁变薄;畴壁转向也产生磁弹性能。综合,单位面积畴壁能 W 与壁厚的关系有一个极小值,对应平衡壁厚 N₀(右图“畴壁”)。所以畴壁内能量总比畴内高。</p>
+<p><b>为什么分畴</b>:以单晶为例,交换能和磁晶各向异性能都希望整个晶体沿易磁化方向自发磁化到饱和,但端面处会产生磁极,必然产生退磁场,增加退磁场能;这个退磁场破坏自发磁化,于是大磁畴分割为小磁畴。<b>减少退磁能是分畴的基本动力</b>;分畴增加畴壁能,所以不能无限分;达到畴壁能与退磁能之和为最小时分畴就停止,得到平衡畴结构。实验中观察到<b>三角形封闭畴</b>:表面出现交替磁极时有局部退磁场(散磁场),三角形副畴使片状主畴的磁路闭合,减小退磁能,但增加磁晶各向异性能、磁弹性能等。</p>
+<p>实际多晶体的晶界、第二相、缺陷、夹杂、应力、成分不均匀对畴结构有显著影响:晶粒取向不同,磁畴取向不同,所以畴壁一般不能穿过晶界;夹杂物处磁通连续性被破坏,出现磁极和退磁场能,往往在夹杂附近出现楔形畴;当畴壁切割夹杂物或空洞时,畴壁面积减小、能量降低,所以<b>夹杂物有吸引畴壁的作用</b>,平衡时畴壁常跨越夹杂物或空洞。(清华书里还指出:铁磁与铁电的区别——铁电性由离子位移引起,铁磁性由原子取向(自旋)引起。)</p>
+<div class="eq">n = ${n}:E(n) = A/n + Bn = ${f1(Etot7(n))}(A = ${f1(A)},B = ${f1(B)});最优 n_opt = √(A/B) = <b>${f1(nopt)}</b>${P.cl7 ? ';有封闭畴 → 退磁能项 ≈ 0,能量最低点移到畴数更少处' : ''}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, n = P.n7, x0 = 60, x1 = W - 60, y0 = H * 0.18, y1 = H * 0.82, cl = P.cl7; g.fillStyle = alpha(C.muted, 0.08); g.fillRect(x0, y0, x1 - x0, y1 - y0); const w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const up = i % 2 === 0, x = x0 + i * w; g.fillStyle = up ? alpha(C.c3, 0.55) : alpha(C.accent, 0.55); g.fillRect(x, y0, w, y1 - y0); ln(g, x, y0, x, y1, C.ink, 1.4); spin(g, x + w / 2, (y0 + y1) / 2, up ? 1 : -1, 30, C.ink); if (!cl) { txt(g, up ? 'N' : 'S', x + w / 2, y0 - 4, up ? C.c3 : C.accent, 11, 'center', 'bottom'); txt(g, up ? 'S' : 'N', x + w / 2, y1 + 4, up ? C.accent : C.c3, 11, 'center', 'top'); } } if (cl) { for (let i = 0; i < n; i++) { const x = x0 + i * w; poly(g, [[x, y0], [x + w, y0], [x + w / 2, y0 + w / 2]], C.ink, 1, true, alpha(C.muted, 0.25)); poly(g, [[x, y1], [x + w, y1], [x + w / 2, y1 - w / 2]], C.ink, 1, true, alpha(C.muted, 0.25)); } } pill(g, cl ? '有封闭畴:无端面磁极' : '无封闭畴:端面有磁极 → 退磁场', W / 2, 20, cl ? C.c2 : C.gap, 'center', 12.5); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h; if (P.sh7) { const ax = axes(g, W, H, { x0: 0, x1: 10, y0: 0, y1: 8, xl: '壁厚 δ(点阵常数 / 30)', yl: '壁能 W' }); const Aex = 20, Kk = 0.55; curve(g, d => Aex / d, 0.5, 10, ax.X, ax.Y, alpha(C.accent, 0.6), 1.8, [5, 3], 80); curve(g, d => Kk * d, 0.5, 10, ax.X, ax.Y, alpha(C.c3, 0.6), 1.8, [5, 3], 80); curve(g, d => Aex / d + Kk * d, 0.5, 10, ax.X, ax.Y, C.ink, 3.2, [], 100); const d0 = Math.sqrt(Aex / Kk); dot(g, ax.X(clamp(d0, 0.5, 10)), ax.Y(2 * Math.sqrt(Aex * Kk)), 7, C.gap); txt(g, '交换能 ∝ 1/δ(蓝)', ax.L + 6, ax.T + 14, C.accent, 11.5, 'left'); txt(g, '各向异性能 ∝ δ(橙)', ax.L + 6, ax.T + 30, C.c3, 11.5, 'left'); txt(g, 'N₀', ax.X(d0), ax.Y(2 * Math.sqrt(Aex * Kk)) - 10, C.gap, 12, 'center'); const my = ax.T + ax.ph * 0.2; for (let i = 0; i < 9; i++) { const x = ax.X(7 + i * 0.35), ang = PI * i / 8; arrow(g, x, my + 22, x + Math.sin(ang) * 0, my + 22, 'rgba(0,0,0,0)', 0); } return; } const ax = axes(g, W, H, { x0: 0, x1: 24, y0: 0, y1: 90, xl: '畴数 n', yl: 'E(n)' }); const cl = P.cl7, A = 40 * P.L7 * (cl ? 0.1 : 1), B = 2.0 * P.g7 * (cl ? 1.4 : 1); curve(g, n => A / n, 0.5, 24, ax.X, ax.Y, alpha(C.accent, 0.6), 1.8, [5, 3], 100); curve(g, n => B * n, 0.5, 24, ax.X, ax.Y, alpha(C.c3, 0.6), 1.8, [5, 3], 100); curve(g, n => Math.min(90, A / n + B * n), 0.5, 24, ax.X, ax.Y, C.ink, 3.2, [], 120); const no = Math.sqrt(A / B); dot(g, ax.X(clamp(no, 0.5, 24)), ax.Y(2 * Math.sqrt(A * B)), 7, C.gap); dot(g, ax.X(P.n7), ax.Y(Math.min(90, A / P.n7 + B * P.n7)), 6, C.c3); txt(g, '蓝:退磁能;橙:畴壁能', ax.L + ax.pw - 6, ax.T + 14, C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ⑧ 技术磁化与磁滞回线 ===================== */
+const HY8 = { H: 0, Pw: 0, Pprev: 0, Hprev: 0, hist: [], virgin: true, Hmax: 0 };
+function Mhy(H) { return 0.8 * HY8.Pw + 0.2 * Math.tanh(H / P.Hk8); }
+function stepHY8() { const H = P.Ha8 * Math.sin(P.t * 0.9), w = 0.15; if (H > HY8.Hprev) HY8.Pw = Math.max(HY8.Pw, Math.tanh((H - P.Hc8) / w)); else HY8.Pw = Math.min(HY8.Pw, Math.tanh((H + P.Hc8) / w)); if (H > 0 && P.t > 0.5) HY8.virgin = false; HY8.Hprev = H; HY8.H = H; HY8.hist.push([H, Mhy(H)]); if (HY8.hist.length > 400) HY8.hist.shift(); }
+STEPS.push({ tab: ['⑧ 技术磁化与磁滞回线', '壁移 → Barkhausen → 旋转'], aT: 'M–H 磁滞回线:场反复扫描,磁化落后于场', aS: '从退磁状态(中心)开始升场:Ⅰ 区畴壁可逆迁移(平坦,磁导率低)→ Ⅱ 区畴壁摆脱夹杂,不可逆跳跃(巴克豪森跳跃,陡峭)→ Ⅲ 区磁畴旋转到场向并饱和。回线所围面积 = 一周的磁滞损耗', bT: '右边是磁畴的变化:壁在移动、磁矩在旋转', bS: '橙 = 与场同向的畴,蓝 = 反向;红箭头 = 旋转后的磁化方向。壁移的方向是橙畴长大。调高“钉扎(H_c)”看回线变胖(硬磁),调低看变瘦(软磁)',
+  enter() { P.Ha8 = 3; P.Hc8 = 0.8; P.Hk8 = 1.2; HY8.H = 0; HY8.Pw = 0; HY8.Hprev = 0; HY8.hist = []; HY8.virgin = true; syncCtl(); },
+  ctl: [['Ha8', '场振幅 H_m', 0.3, 5, 0.05, f2], ['Hc8', '畴壁钉扎 H_c(≈矫顽力)', 0.05, 2, 0.01, f2], ['Hk8', '旋转饱和场 H_k', 0.3, 3, 0.05, f2]],
+  btn: [['软磁(H_c 小)', () => { P.Hc8 = 0.1; P.Hk8 = 0.4; syncCtl(); }], ['硬磁(H_c 大)', () => { P.Hc8 = 1.6; P.Hk8 = 2.5; syncCtl(); }], ['重置', () => { HY8.Pw = 0; HY8.hist = []; HY8.Hprev = 0; P.t = 0; HY8.virgin = true; }]],
+  tick(dt) { stepHY8(); },
+  lesson() { const pts = HY8.hist.slice(-300); let area = 0; for (let i = 1; i < pts.length; i++) area += (pts[i][0] + pts[i - 1][0]) / 2 * (pts[i][1] - pts[i - 1][1]); const Mr = Mhy(0) * 0 + (HY8.Pw >= 0 ? 0.8 * Math.tanh(P.Hc8 / 0.15) : -0.8 * Math.tanh(P.Hc8 / 0.15)), zone = Math.abs(HY8.H) < 0.6 * P.Hc8 ? 'Ⅰ 可逆壁移' : Math.abs(HY8.H) < 1.4 * P.Hc8 + P.Hk8 * 0.2 ? 'Ⅱ 不可逆壁移(巴克豪森)' : 'Ⅲ 畴旋转'; return `<h3>⑧ 技术磁化与${T('磁滞回线')}(6.2.1–6.2.2;6.3.2;8.2.2–8.2.3)</h3>
+<p>铁磁体的磁化曲线 M–H(或 B–H)是<b>非线性</b>的:随磁化场增加,M 开始缓慢增加,然后迅速增加,再转而缓慢增加,最后磁化至饱和(M_s、B_s)。将试样磁化至饱和后慢慢减小 H,M 并不沿原曲线返回,而是沿另一条曲线;H = 0 时 M = M_r(B_r = 4πM_r,剩磁),要使 M = 0(B = 0)需加反向场 H_c(<b>矫顽力</b>);反向增至饱和,再正向增加,又得另一半曲线,构成封闭的磁滞回线。M 的变化落后于 H 的变化,称磁滞现象。回线面积表征磁化一周消耗的功,称磁滞损耗 Q = ∮H dB(6.23)。</p>
+<p>${T('技术磁化')}的本质:外加磁场对磁畴的作用,与自发磁化有本质不同;通过<b>磁畴壁迁移</b>和<b>磁畴旋转</b>两种形式进行。曲线分三区:Ⅰ 区<b>畴壁可逆迁移区</b>——外场较小时,与场同向的畴壁稍有移动,畴壁挂在夹杂物上,弧形弯曲;此时撤场,畴壁自动迁回原位(原位能量最低),磁化曲线平坦,磁导率不高。Ⅱ 区<b>不可逆迁移区(巴克豪森跳跃区)</b>——场再增强,弧形壁总长超过不通过夹杂物时的长度,畴壁脱离夹杂物跳到下一排夹杂物处;不会因撤场而迁回,磁化强度有较大变化,对应磁化曲线陡峭段,磁导率高。完成后整个材料成为一个大磁畴,方向是晶体易磁化方向。Ⅲ 区<b>畴旋转区</b>——继续加场,整个磁畴的磁矩转向外场方向,最后平行于场,达到饱和,再加场 M 不再增加。</p>
+<p>${T('磁滞回线')}反向部分的解释:饱和后取消外场,磁化方向转回最近的易磁化方向,所以 M_r ≤ M_s。提高 M_r 的办法:使易磁化方向与外场一致;<b>磁场热处理</b>(居里温度以上在外场中冷却造成磁织构)。消除剩磁必须加反向场推动畴壁反向迁移,所以<b>矫顽力 H_c 取决于畴壁反向迁移的难易</b>:材料中夹杂物多、弥散度大则迁移困难,H_c 大;材料愈纯 H_c 愈小。也有些材料只在反向场足够大时才出现反向畴,回线是矩形的。</p>
+<p>磁导率:磁化曲线上任一点 B/H 为磁导率;起始磁导率 μ_i = lim(H→0) ΔB/ΔH(技术上取 0.1–0.001 Oe 磁场下的值,软磁的重要技术参量),最大磁导率 μ_m 是拐点 K 处的斜率(也是重要参量)。要得到高磁导率的材料,一方面要提高 M_s(由成分和原子结构决定),一方面要减少磁化中的阻力(取决于磁畴结构和晶体结构)。影响畴壁迁移的因素:夹杂物、第二相、空隙的数量和分布;内应力起伏;磁晶各向异性能(壁移实质是原子磁矩转动,必须通过难磁化方向);磁致伸缩和磁弹性能。</p>
+<div class="eq">当前 H = ${f2(HY8.H)},M = ${f2(Mhy(HY8.H))}:${zone};剩磁 M_r ≈ ${f2(Math.abs(Mr))};回线面积(损耗)≈ ${f2(Math.abs(area))}(任意单位)${HY8.virgin ? '(起始磁化曲线中)' : ''}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -5, x1: 5, y0: -1.2, y1: 1.2, xl: 'H', yl: 'M / M_s' }); curve(g, h => 0.8 * Math.tanh((h - P.Hc8) / 0.15) + 0.2 * Math.tanh(h / P.Hk8), -5, 5, ax.X, ax.Y, alpha(C.accent, 0.3), 1.4, [], 200); curve(g, h => 0.8 * Math.tanh((h + P.Hc8) / 0.15) + 0.2 * Math.tanh(h / P.Hk8), -5, 5, ax.X, ax.Y, alpha(C.accent, 0.3), 1.4, [], 200); poly(g, HY8.hist.map(p => [ax.X(p[0]), ax.Y(p[1])]), C.accent, 3.2); dot(g, ax.X(HY8.H), ax.Y(Mhy(HY8.H)), 7, C.c3); [P.Hc8, -P.Hc8].forEach(h => ln(g, ax.X(h), ax.Y(-0.08), ax.X(h), ax.Y(0.08), C.gap, 3)); txt(g, 'H_c', ax.X(P.Hc8), ax.Y(0.2), C.gap, 12, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, x0 = 40, x1 = W - 40, y0 = 30, y1 = H - 50, Mw = HY8.Pw, fUp = clamp((Mw + 1) / 2, 0, 1), rot = 0.2 * Math.tanh(HY8.H / P.Hk8) / 0.2, tilt = (1 - Math.abs(rot)) * 0.9 * (HY8.H >= 0 ? 1 : -1); g.fillStyle = alpha(C.accent, 0.35); g.fillRect(x0, y0, x1 - x0, y1 - y0); g.fillStyle = alpha(C.c3, 0.55); g.fillRect(x0, y0, (x1 - x0) * fUp, y1 - y0); ln(g, x0 + (x1 - x0) * fUp, y0, x0 + (x1 - x0) * fUp, y1, C.ink, 3); for (let i = 0; i < 4; i++) { const x = x0 + (x1 - x0) * (i + 0.5) / 4, up = x < x0 + (x1 - x0) * fUp, a = up ? (HY8.H >= 0 ? tilt * 0.0 : 0) : 0; const ang = up ? -tilt * 0.35 * (1 - Math.abs(rot)) : PI + tilt * 0.35 * (1 - Math.abs(rot)); arrow(g, x - Math.sin(ang) * 16 * 0, y0 + (y1 - y0) / 2 + 20, x + Math.sin(ang) * 22, y0 + (y1 - y0) / 2 + 20 - Math.cos(ang) * 22 * (up ? 1 : -1) * (up ? 1 : -1), C.ink, 2.6); } txt(g, `橙(与场同向)占 ${(100 * fUp).toFixed(0)}%`, W / 2, H - 28, C.ink, 12.5, 'center'); txt(g, '畴壁位置随 H 移动 / 巴克豪森跳跃', W / 2, H - 10, C.muted, 11.5, 'center'); }
+});
+
+/* ===================== ⑨ 各向异性与退磁场 ===================== */
+const AN9 = [['铁(立方,K₁ = 4.2×10⁴ J/m³)', 4.2e4, 'cub', '易磁化方向 <100>,难 <111>'], ['镍(立方,K₁ = −0.34×10⁴ J/m³)', -0.34e4, 'cub', '易磁化方向 <111>,难 <100>'], ['钴(六方,K₁ = 4.1×10⁵ J/m³)', 4.1e5, 'hex', '易磁化方向 [0001](c 轴)']];
+function Ek9(mat, th) { const K1 = AN9[mat][1]; if (AN9[mat][2] === 'hex') return K1 * Math.sin(th) ** 2; const c = Math.cos(th), s = Math.sin(th); return K1 * (c * c * s * s); }
+function Nel(m) { if (m < 1.001) return 1 / 3; const e = Math.sqrt(m * m - 1); return (1 / (m * m - 1)) * (m / e * Math.log(m + e) - 1); }
+STEPS.push({ tab: ['⑨ 各向异性与退磁场', 'E_k · N · 形状'], aT: '磁晶各向异性能 E_k(θ)(极坐标)——能量最低的方向 = 易磁化轴', aS: '图为 (001) 面内 α = cosθ、β = sinθ、γ = 0 时的 E_k = K₁α²β² = (K₁/4)sin²2θ(立方)或 K₁sin²θ(钴,θ 从 c 轴算起)。红点 = 当前磁化方向。能量低 = 易磁化;差值就是磁化功不同', bT: '形状各向异性:同一材料做成长椭球,沿长轴和短轴测得的磁化曲线不同', bS: 'M = H/N(H 小于 N M_s 时),N 为退磁因子:球 1/3,细长棒沿轴 → 0,垂直 → 1/2,薄片垂直片面 → 1。N 越大,越需要强场才能饱和',
+  enter() { P.mat9 = 0; P.th9 = 0; P.ar9 = 6; syncCtl(); },
+  ctl: [['th9', '磁化方向角 θ / °', 0, 180, 1, v => v + '°'], ['ar9', '椭球轴比 m(长/短)', 1, 30, 0.5, f1]],
+  btn: AN9.map((a, i) => [a[0].slice(0, 1), () => { P.mat9 = i; }]),
+  lesson() { const m = P.ar9, Nl = Nel(m), Ns = (1 - Nl) / 2, th = P.th9 * PI / 180, Ek = Ek9(P.mat9, th); return `<h3>⑨ 磁晶各向异性、形状各向异性与${T('退磁场')}(6.2.3–6.2.4)</h3>
+<p><b>${T('磁晶各向异性')}</b>:单晶体不同晶向上磁性能不同。为使铁磁体磁化要消耗能量,数值上等于磁化曲线与纵轴围成的面积(<b>磁化功</b>)。铁单晶沿立方体棱边方向 [100] 的磁化功最小,沿体对角线 [111] 最大,所以 [100] 是易磁化方向、[111] 是难磁化方向;镍(面心立方)正相反,易磁化方向 [111];钴是六角晶体,易磁化方向是 [0001],与六方柱体轴重合。磁化矢量沿不同晶轴方向的能量差就是磁晶各向异性能 E_k。对立方晶体,设 α、β、γ 是磁化强度与三个晶轴夹角的方向余弦:<b>E_k = K₀ + K₁(α²β² + β²γ² + γ²α²) + K₂α²β²γ²</b>(6.24),K₁、K₂ 称磁晶各向异性常数,通常 K₂ 小可忽略。20 ℃ 时铁的 K₁ ≈ 4.2×10⁴ J/m³,钴 4.1×10⁵ J/m³,镍 −0.34×10⁴ J/m³(负号表示镍的易磁化方向是 [111]);六方点阵对称性差,各向异性常数较大。</p>
+<p><b>形状各向异性</b>:铁磁体在磁场中的能量是静磁能,包括与外场的相互作用能和在自身退磁场中的能量(退磁能)。非取向多晶做成球是各向同性的,但实际的铁磁体常是棒状、片状,形状有重要影响(长片状试样沿不同方向磁化曲线不同)。原因是${T('退磁场')}:铁磁体表面出现磁极后,在体内产生与 M 反向的场 H_d = −NM(CGS,6.25),(B₀)_D = −DM(SI,6.26),N(D)是退磁因子,与形状有关:棒越短越粗 N 越大,退磁场越强,需更强外场才能饱和。单位体积退磁能 E_d = ½NM²(CGS),E_D = ½DM²(SI)(6.27)。</p>
+<div class="eq">${AN9[P.mat9][0]}:${AN9[P.mat9][3]};θ = ${P.th9}° → E_k = ${sci(Ek)} J/m³
+椭球轴比 m = ${f1(m)}:长轴 N = ${f3(Nl)},短轴 N = ${f3(Ns)}(沿长轴更易饱和,饱和场 N·M_s 小)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42, mat = P.mat9, hex = AN9[mat][2] === 'hex'; const pts = []; const Ef = th => hex ? Ek9(mat, th) : Ek9(mat, th), K = Math.abs(AN9[mat][1]), emax = hex ? K : K / 4; const E0 = hex ? 0 : 0; for (let k = 0; k <= 360; k++) { const th = k * PI / 180, e = Ef(th) - (AN9[mat][1] < 0 && !hex ? AN9[mat][1] / 4 : 0), r = R * (0.25 + 0.7 * (e / (emax || 1)) * (AN9[mat][1] < 0 && !hex ? -1 : 1) + (AN9[mat][1] < 0 && !hex ? 0 : 0)); const rr = clamp(r, 8, R); pts.push([cx + rr * Math.sin(th), cy - rr * Math.cos(th)]); } poly(g, pts, C.accent, 3, true, alpha(C.accent, 0.12)); ln(g, cx - R, cy, cx + R, cy, alpha(C.muted, 0.5), 1); ln(g, cx, cy - R, cx, cy + R, alpha(C.muted, 0.5), 1); txt(g, hex ? 'c 轴 [0001]' : '[100]', cx, cy - R - 2, C.muted, 11.5, 'center', 'bottom'); txt(g, hex ? '' : '[010]', cx + R + 4, cy, C.muted, 11.5, 'left'); const th = P.th9 * PI / 180, e = Ef(th) - (AN9[mat][1] < 0 && !hex ? AN9[mat][1] / 4 : 0), r = clamp(R * (0.25 + 0.7 * (e / (emax || 1)) * (AN9[mat][1] < 0 && !hex ? -1 : 1)), 8, R); arrow(g, cx, cy, cx + r * Math.sin(th), cy - r * Math.cos(th), C.gap, 3.5); dot(g, cx + r * Math.sin(th), cy - r * Math.cos(th), 6, C.gap); txt(g, '半径 ∝ E_k(θ):离圆心越近 = 能量越低', 8, H - 10, C.muted, 11.5, 'left'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, Nl = Nel(P.ar9), Ns = (1 - Nl) / 2, ax = axes(g, W, H, { x0: 0, x1: 1.2, y0: 0, y1: 1.1, xl: 'H / M_s', yl: 'M / M_s' }); curve(g, h => Math.min(1, h / Math.max(0.001, Nl)), 0, 1.2, ax.X, ax.Y, C.accent, 3, [], 60); curve(g, h => Math.min(1, h / Ns), 0, 1.2, ax.X, ax.Y, C.c3, 3, [], 60); curve(g, h => Math.min(1, h * 3), 0, 1.2, ax.X, ax.Y, alpha(C.muted, 0.7), 1.5, [5, 3], 60); txt(g, `沿长轴 N=${f2(Nl)}(蓝)`, ax.X(1.18), ax.Y(0.5), C.accent, 12, 'right'); txt(g, `沿短轴 N=${f2(Ns)}(橙)`, ax.X(1.18), ax.Y(0.38), C.c3, 12, 'right'); txt(g, '球 N=1/3(灰)', ax.X(1.18), ax.Y(0.26), C.muted, 12, 'right'); }
+});
+
+/* ===================== ⑩ 磁致伸缩与磁弹性能 ===================== */
+const MS10 = [['Terfenol-D(Tb₀.₂₇Dy₀.₇₃Fe₂)', 1068], ['TbFe₂', 1753], ['镍(多晶,负磁致伸缩)', -34]];
+STEPS.push({ tab: ['⑩ 磁致伸缩与磁弹性能', 'λ · E_σ = (3/2)λ_sσ sin²θ'], aT: '磁化时铁磁体的长度变化:正磁致伸缩沿场伸长、横向缩短', aS: '试样(灰)原长 l₀。加场磁化,沿场向长度变化 λ = (l−l₀)/l₀ ∝ (M/M_s)²,至饱和 λ_s。(伸缩量在图里放大了很多倍。)体积基本不变,所以纵向伸长则横向缩短', bT: 'θ 方向的伸缩 λ_θ 与磁弹性能 E_σ(θ)', bS: 'λ_θ = (3/2)λ_s(cos²θ − 1/3);E_σ = (3/2)λ_sσ sin²θ。σ 为应力(拉为正)。λ_sσ > 0 时 θ = 0(磁化沿应力)能量最低;λ_sσ < 0(如镍受拉)时 θ = 90° 才最低,拉应力阻碍沿拉伸方向的磁化',
+  enter() { P.ls10 = 1068; P.H10 = 0.6; P.th10 = 0; P.sg10 = 50; P.mat10 = 0; syncCtl(); },
+  ctl: [['H10', '场 H/H_s', 0, 1.2, 0.01, f2], ['th10', '与磁化方向夹角 θ / °', 0, 90, 1, v => v + '°'], ['sg10', '应力 σ / MPa(拉为正)', -100, 100, 1, v => v + ' MPa']],
+  btn: MS10.map((m, i) => [m[0].split('(')[0], () => { P.mat10 = i; P.ls10 = m[1]; }]),
+  lesson() { const ls = P.ls10 * 1e-6, M = Math.min(1, Math.tanh(P.H10 * 2.2) / Math.tanh(2.2) * (P.H10 > 1 ? 1 : 1)), lam = ls * M * M, lt = 1.5 * ls * (Math.cos(P.th10 * PI / 180) ** 2 - 1 / 3), Es = 1.5 * ls * P.sg10 * 1e6 * Math.sin(P.th10 * PI / 180) ** 2; return `<h3>⑩ ${T('磁致伸缩')}与${T('磁弹性能')}(6.2.5)</h3>
+<p>铁磁体在磁场中磁化时,其形状和尺寸都会变化,称磁致伸缩。原长 l₀,磁化后长度 l:线磁致伸缩系数 λ = (l − l₀)/l(6.28)。λ > 0 沿场向伸长(正磁致伸缩),λ < 0 缩短(负)。所有铁磁体都有磁致伸缩,系数一般 10⁻⁶–10⁻³;随场增强磁化强度增加 |λ| 增大,H = H_s 时 M = M_s,λ = λ_s(饱和磁致伸缩系数),对一定材料是常数。体积磁致伸缩系数 W = (V − V₀)/V₀(6.29) 极小(10⁻⁸–10⁻¹⁰),因瓦合金除外,所以<b>正磁致伸缩的材料纵向伸长时横向缩短</b>(体积大致不变)。多晶体与磁化方向成 θ 角的磁致伸缩 λ_θ = (3/2)λ_s(cos²θ − 1/3)(6.30),单晶体的磁致伸缩也各向异性;非取向多晶体的 λ_s = (2λ_s[100] + 3λ_s[111])/5(6.31)。</p>
+<p><b>稀土超磁致伸缩材料</b> Terfenol-D(Tb₀.₂₇Dy₀.₃₇Fe₂ 书中写法)饱和磁致伸缩系数达 1068×10⁻⁶,TbFe₂ 达 1753×10⁻⁶,比一般磁致伸缩合金高一个数量级以上,在微步进旋转马达、机器人、传感器、驱动器等领域有前景;成熟的高磁致伸缩材料早已用来做超声波换能器、延迟线与存储器等。(本页取 1068 为主。)</p>
+<p><b>磁弹性能</b>:物体磁化时要伸长(或收缩),如果受到限制,内部就产生压(拉)应力,产生弹性能;缺陷、杂质都可能增加磁弹性能。多晶体:E_σ = (3/2)λ_sσ sin²θ(6.32),θ 为磁化方向与应力方向夹角,σ 为应力,λ_s 饱和磁致伸缩系数,E_σ 为单位体积磁弹性能。镍的磁致伸缩是负的(沿场向缩短),所以拉应力阻碍沿拉伸方向的磁化,图 6.31 里拉伸使镍的磁化曲线变差。磁弹性能还影响畴壁迁移:磁致伸缩和磁弹性能小的材料磁导率高。</p>
+<div class="eq">${MS10[P.mat10][0]}:λ_s = ${P.ls10}×10⁻⁶,当前 H/H_s = ${f2(P.H10)} → λ ≈ λ_s(M/M_s)² = <b>${sci(lam)}</b>,横向 ≈ ${sci(-lam / 2)}
+θ = ${P.th10}°:λ_θ = ${sci(lt)};σ = ${P.sg10} MPa:E_σ = (3/2)λ_sσ sin²θ = ${sci(Es)} J/m³ → ${ls * P.sg10 > 0 ? '磁化趋向应力方向' : '磁化趋向垂直于应力方向'}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cx = W / 2, cy = H / 2, ls = P.ls10 * 1e-6, M = Math.tanh(P.H10 * 2.2) / Math.tanh(2.2), lam = ls * Math.min(1, M) ** 2, amp = 60000 * lam / (Math.abs(P.ls10) > 500 ? 1 : 40); const w0 = W * 0.34, h0 = H * 0.16, dl = clamp(lam * 30000 * (Math.abs(P.ls10) > 500 ? 0.45 : 1), -w0 * 0.5, w0 * 0.5), dh = -dl * 0.5 * (h0 / w0) * 1.2; g.strokeStyle = alpha(C.muted, 0.7); g.lineWidth = 1.5; g.setLineDash([5, 3]); g.strokeRect(cx - w0, cy - h0, 2 * w0, 2 * h0); g.setLineDash([]); g.fillStyle = alpha(C.accent, 0.3); g.fillRect(cx - w0 - dl, cy - h0 - dh, 2 * (w0 + dl), 2 * (h0 + dh)); g.strokeStyle = C.accent; g.lineWidth = 3; g.strokeRect(cx - w0 - dl, cy - h0 - dh, 2 * (w0 + dl), 2 * (h0 + dh)); arrow(g, 20, H * 0.92, W - 20, H * 0.92, alpha(C.c2, 0.55), 3); txt(g, 'H', W - 14, H * 0.92 - 10, C.c2, 13, 'center'); txt(g, `λ = ${sci(lam)}`, cx, 22, C.ink, 13, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ls = P.ls10 * 1e-6, ax = axes(g, W, H, { x0: 0, x1: 90, y0: -1.4, y1: 1.4, xl: 'θ / °', yl: '相对量(λ_θ/λ_s、E_σ/…)' }); curve(g, t => 1.5 * (Math.cos(t * PI / 180) ** 2 - 1 / 3), 0, 90, ax.X, ax.Y, C.accent, 3, [], 90); curve(g, t => Math.sign(ls * P.sg10) * 1.2 * Math.sin(t * PI / 180) ** 2, 0, 90, ax.X, ax.Y, C.c3, 3, [], 90); dot(g, ax.X(P.th10), ax.Y(1.5 * (Math.cos(P.th10 * PI / 180) ** 2 - 1 / 3)), 6, C.accent); dot(g, ax.X(P.th10), ax.Y(Math.sign(ls * P.sg10) * 1.2 * Math.sin(P.th10 * PI / 180) ** 2), 6, C.c3); ln(g, ax.L, ax.Y(0), ax.L + ax.pw, ax.Y(0), alpha(C.muted, 0.6), 1); txt(g, '蓝:λ_θ/λ_s', ax.L + 6, ax.T + 14, C.accent, 12, 'left'); txt(g, '橙:E_σ(符号 = λ_sσ 的符号,示意)', ax.L + 6, ax.T + 30, C.c3, 12, 'left'); }
+});
+
+/* ===================== ⑪ 温度、加工、成分 ===================== */
+STEPS.push({ tab: ['⑪ 温度 · 加工 · 成分', '居里点 · 冷加工 · Fe–Ni'], aT: '饱和磁化强度 M_s(T):越过居里温度,铁磁性消失;两相合金的热磁曲线是两条曲线之和', aS: '蓝:相 1(Fe,T_c = 1043 K);橙:相 2(Ni,T_c = 627 K,清华表 8.3 的居里温度);黑:合金总 M_s = f M₁ + (1−f) M₂(书 6.33)。拐点位置给出各相居里温度,台阶高度给出各相含量(热磁分析)', bT: '组织敏感量:冷加工 / 晶粒 / Fe–Ni 成分的影响(示意)', bS: '按钮切换。M_s、K、λ_s、T_c 是组织不敏感的;H_c、μ、B_r 是组织敏感的。冷加工使 H_c、损耗↑,μ_m↓;Fe–Ni 78% Ni 附近 λ_s、K → 0,μ 极大(坡莫合金)',
+  enter() { P.f11 = 0.5; P.Tc1 = 1043; P.Tc2 = 627; P.T11 = 300; P.sh11 = 0; P.wc11 = 0.4; syncCtl(); },
+  ctl: [['f11', '相 1 体积分数 f', 0, 1, 0.01, f2], ['T11', '温度 T / K', 4, 1200, 1, v => v + ' K'], ['wc11', '碳含量 w_C / %(M_s 经验式)', 0, 1.2, 0.01, f2]],
+  btn: [['冷加工', () => { P.sh11 = 0; }], ['Fe–Ni 成分', () => { P.sh11 = 1; }], ['晶粒尺寸', () => { P.sh11 = 2; }]],
+  lesson() { const t1 = P.T11 / P.Tc1, t2 = P.T11 / P.Tc2, M = P.f11 * sMF(t1) + (1 - P.f11) * sMF(t2), Ms = 1720 - 74 * P.wc11; return `<h3>⑪ 温度、加工、成分对铁磁性的影响(6.3.2.3)</h3>
+<p>凡与自发磁化有关的量是<b>组织不敏感</b>的:饱和磁化强度 M_s、饱和磁致伸缩系数 λ_s、磁各向异性常数 K、居里点 T_c,只与成分、原子结构、各相数量比有关;凡与技术磁化有关的量是<b>组织敏感</b>的:矫顽力 H_c、磁导率 μ(χ)、剩磁 B_r,主要与晶粒形状和弥散度、取向和分布、点阵畸变、内应力有关。</p>
+<p><b>温度</b>:高于居里温度 M_s 降到零,铁磁性消失,变为顺磁性。迄今只有四种金属元素在室温以上铁磁:铁、钴、镍、钆;极低温下有五种:铽、镝、钬、铒、铥。清华表 8.3 给出居里温度:Fe 1043 K、Ni 627 K、磁铁矿 Fe₃O₄ 858 K 等(与田莳表 6.2 的 768 ℃ ≈ 1041 K 一致)。低于居里点,铁磁与亚铁磁都随温度升高而下降,临近居里点急剧下降;H_c、磁滞损耗 Q、B_r、B_s 皆下降(B_r 在 −200–20 ℃ 稍有上升)。多相合金如各相都是铁磁相,总 M_sV = ΣM_iV_i(6.33),各相有各自的居里温度,可用热磁曲线研究各相相对含量及析出过程。</p>
+<p><b>加工硬化</b>:晶体点阵扭曲、晶粒破碎、内应力增加,滑移带和内应力不利于磁化和去磁;μ_m 随冷加工形变下降,H_c 和磁滞损耗随压缩率增大而增大,饱和磁化强度与加工硬化无关,B_r 在临界压缩(约 5%–8%)急剧下降再回升。再结晶退火作用相反,磁性恢复。冷轧/退火可形成织构:Fe–Si 合金形成 Goss 织构,<100> 易磁化方向平行轧制方向,沿轧向磁导率约为无织构的 2 倍以上、饱和磁化强度高、磁滞损耗低——电力工业用硅钢片;垂直轧向较差,现已得到双向织构硅钢。晶粒越细,晶界处点阵畸变阻碍磁化,H_c 和磁滞损耗越大,μ 越小;进入纳米量级后晶粒越小 H_c 反而越低(纳米软磁)。纯金属和部分固溶体用作高导磁材料,要求纯度高、晶粒粗大等轴、内应力小,有时用磁场退火。</p>
+<p><b>合金元素</b>:绝大多数降低 M_s,只有钴例外(如 49%–51% Co + 1.4%–1.8% V 的 1J22,4πM_s 高达 2.2 T)。阿波耶夫经验式:马氏体 M_s = 1720 − 74w_C(Gs),w_C ≤ 1.2%,α-Fe 的 M_s 1720 Gs。间隙固溶体磁性比置换固溶体差。Fe–Ni 合金 μ_m、μ_i 最高值对应 w_Ni = 78%,就是坡莫合金,此成分 λ_s、K 都趋于零;w_Ni ≈ 30% 附近发生 α–γ 相变。第二相的形状、大小、分布对组织敏感量影响极显著;淬火钢中残留奥氏体(非铁磁)使 M_s 低于退火态,淬火马氏体内应力高使 H_c 更高。</p>
+<div class="eq">T = ${P.T11} K:M_s/M_s0 = f·${f2(sMF(t1))} + (1−f)·${f2(sMF(t2))} = <b>${f2(M)}</b>;w_C = ${P.wc11}% → M_s(马氏体) ≈ 1720 − 74×${P.wc11} = ${f0(Ms)} Gs</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 1300, y0: 0, y1: 1.05, xl: 'T / K', yl: 'M_s / M_s0' }); curve(g, T => sMF(T / P.Tc1), 0, 1300, ax.X, ax.Y, alpha(C.accent, 0.7), 2, [5, 3], 260); curve(g, T => sMF(T / P.Tc2), 0, 1300, ax.X, ax.Y, alpha(C.c3, 0.7), 2, [5, 3], 260); curve(g, T => P.f11 * sMF(T / P.Tc1) + (1 - P.f11) * sMF(T / P.Tc2), 0, 1300, ax.X, ax.Y, C.ink, 3.4, [], 260); dot(g, ax.X(P.T11), ax.Y(P.f11 * sMF(P.T11 / P.Tc1) + (1 - P.f11) * sMF(P.T11 / P.Tc2)), 7, C.gap); [P.Tc1, P.Tc2].forEach(tc => { ln(g, ax.X(tc), ax.T, ax.X(tc), ax.T + ax.ph, alpha(C.muted, 0.6), 1, [4, 3]); txt(g, 'T_c', ax.X(tc) + 3, ax.T + 12, C.muted, 11, 'left'); }); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, sh = P.sh11; if (sh === 0) { const ax = axes(g, W, H, { x0: 0, x1: 100, y0: 0, y1: 1.15, xl: '压缩率 %', yl: '相对量' }); curve(g, e => 1 / (1 + e / 20), 0, 100, ax.X, ax.Y, C.accent, 3, [], 80); curve(g, e => 0.15 + 0.85 * (1 - Math.exp(-e / 30)), 0, 100, ax.X, ax.Y, C.c3, 3, [], 80); curve(g, e => 1, 0, 100, ax.X, ax.Y, alpha(C.muted, 0.7), 1.6, [5, 3], 4); txt(g, '蓝:μ_m ↓', ax.L + 8, ax.T + 14, C.accent, 12, 'left'); txt(g, '橙:H_c、损耗 ↑', ax.L + 8, ax.T + 30, C.c3, 12, 'left'); txt(g, '灰虚线:M_s 与加工无关', ax.L + 8, ax.T + 46, C.muted, 11.5, 'left'); } else if (sh === 1) { const ax = axes(g, W, H, { x0: 0, x1: 100, y0: 0, y1: 1.15, xl: 'w_Ni / %', yl: 'μ(相对)' }); curve(g, x => 0.12 + 0.88 * Math.exp(-Math.pow((x - 78) / 9, 2)) + 0.05 * Math.exp(-Math.pow((x - 50) / 8, 2)), 0, 100, ax.X, ax.Y, C.accent, 3.2, [], 160); ln(g, ax.X(78), ax.T, ax.X(78), ax.T + ax.ph, alpha(C.gap, 0.8), 1.4, [5, 3]); txt(g, '78% Ni:λ_s、K → 0\n坡莫合金', ax.X(78) - 6, ax.T + 16, C.gap, 12, 'right'); txt(g, '趋势示意,不是实测', ax.L + 8, ax.T + ax.ph - 8, C.muted, 11, 'left'); } else { const ax = axes(g, W, H, { x0: 0.3, x1: 5, y0: 0, y1: 1.2, xl: 'lg d / nm(相对)', yl: 'H_c(相对)' }); curve(g, u => u < 1.6 ? Math.pow(10, u - 1.6) * 0.45 + 0.1 : (u < 3 ? 0.55 + 0.05 * (u - 1.6) : 1.0 / (1 + Math.pow(10, (u - 3.0) * 1.2) * 0.5)), 0.3, 5, ax.X, ax.Y, C.accent, 3, [], 200); txt(g, '纳米软磁:晶粒越小,H_c 越低(书 6.5.1);粗晶:晶粒越粗,H_c 越低', ax.L + ax.pw / 2, ax.T + 16, C.muted, 11.5, 'center'); txt(g, '趋势示意', ax.L + 8, ax.T + ax.ph - 8, C.muted, 11, 'left'); } }
+});
+
+/* ===================== ⑫ 铁氧体材料应用 ===================== */
+const LP12 = { H: 0, Pw: 0, Hp: 0 };
+function loop12(ty, H, st) { const Hc = [0.1, 1.5, 0.5, 0.6][ty], Hk = [0.4, 2.2, 0.6, 0.6][ty], w = [0.4, 0.5, 0.05, 0.3][ty]; if (H > st.Hp) st.Pw = Math.max(st.Pw, Math.tanh((H - Hc) / w)); else st.Pw = Math.min(st.Pw, Math.tanh((H + Hc) / w)); st.Hp = H; return (ty === 2 ? 0.95 : 0.85) * st.Pw + (ty === 2 ? 0.05 : 0.15) * Math.tanh(H / Hk); }
+const TY12 = [['软磁', '高 μ、低 H_c、高电阻、低损耗'], ['硬磁(永磁)', '大 B_r、大 H_c,最大磁能积 (BH)max'], ['矩磁', 'B_r/B_m 接近 1、开关常数 S_w 小'], ['旋磁', '微波下偏振面旋转']];
+STEPS.push({ tab: ['⑫ 铁氧体材料应用', '软·硬·矩·旋·压磁'], aT: '四种回线:软磁细窄、硬磁宽胖、矩磁近矩形;(旋磁用微波下的 μ(f)、压磁用磁致伸缩)', aS: '蓝 = 当前材料的回线,橙块 = 第二象限里最大的矩形面积 = 最大磁能积 (BH)max(永磁关心的量)。软磁看窄、陡;矩磁看方', bT: '频率特性 μ′(f)(软磁、旋磁)/ 矩磁开关时间', bS: '软磁铁氧体:μ_i 越高,截止频率越低(二者矛盾,按使用频段选材);矩磁:磁芯从 −B_r 翻到 +B_r 的时间 τ_s ∝ S_w/(H_m − H₀),场越强越快。截止频率与 μ_i 的乘积近似常数(Snoek 关系,示意)',
+  enter() { P.ty12 = 0; P.Hm12 = 2; P.mu12 = 200; LP12.Pw = 0; LP12.Hp = 0; LP12.H = 0; syncCtl(); },
+  ctl: [['Hm12', '场幅 H_m', 0.5, 4, 0.05, f2], ['mu12', '起始磁导率 μ_i', 5, 2000, 5, f0]],
+  btn: TY12.map((t, i) => [t[0], () => { P.ty12 = i; LP12.Pw = 0; LP12.Hp = 0; }]),
+  tick(dt) { LP12.H = P.Hm12 * Math.sin(P.t * 1.0); loop12(P.ty12 === 3 ? 0 : P.ty12, LP12.H, LP12); },
+  lesson() { const ty = P.ty12; let bh = 0, Br = 0, Hcv = 0; const st = { Pw: 1, Hp: 5 }; const tt = ty === 3 ? 0 : ty; Br = loop12(tt, 0, { Pw: 1, Hp: 1 }); const st2 = { Pw: 1, Hp: 1 }; for (let h = 0; h > -4; h -= 0.01) { const m = loop12(tt, h, st2); if (m * 0 + h !== 0 && m < 0 && Hcv === 0) { Hcv = -h; } const b = m + 0.3 * h * 0; const prod = Math.abs(h) * Math.max(0, m); if (prod > bh) bh = prod; } const fc = 1500 / P.mu12, Sw = 1.2, t0 = 0.6, tau = Sw / Math.max(0.05, P.Hm12 - t0); return `<h3>⑫ 铁氧体磁性材料的应用(8.4)</h3>
+<p><b>${T('软磁材料')}(8.4.1)</b>要求磁导率高、饱和磁感强度大、电阻高、损耗低、稳定性好,最重要的是高磁导率和低损耗。起始磁导率 μ_i 高,弱场下就能储存更多磁能;损耗低要求电阻率高,也要求尽可能小的矫顽力和高的<b>截止频率 f_c</b>(μ 下降到最大值一半的频率)。但<b>磁导率和截止频率的要求往往矛盾</b>,在不同频段和器件上要用不同的体系:音频、中频、高频用含锌的尖晶石铁氧体,最主要的是 Ni–Zn、Mn–Zn、Li–Zn;超高频(&gt;10⁸ Hz)用磁铅石型六方铁氧体。应用:电感线圈、小型变压器、脉冲变压器、中频变压器的磁芯,天线磁芯、录音磁头、电视偏转磁轭、磁放大器等。</p>
+<p><b>${T('硬磁材料')}(8.4.2)</b>即永磁材料,主要特点是剩磁 B_r 大(撤场后单位面积储存的磁能多)、矫顽力 H_c 大(不容易退磁),因此用<b>最大磁能积 (BH)_max</b> 全面反映储存磁能的能力。对温度、时间、振动的稳定性也要好。用于磁路系统作永磁、产生恒稳磁场:扬声器、微音器、拾音器、助听器、录音磁头、电视聚焦器、各种磁电式仪表、磁通计、磁强计、示波器、控制设备。最重要的是钡铁氧体 BaFe₁₂O₁₉,与金属硬磁材料比优点是电阻大、涡流损失小、成本低。提高矫顽力的办法:磁化过程包括畴壁位移和磁畴转向两种,若晶粒小到磁畴的临界尺寸以下,整个晶粒只包含一个磁畴(<b>单畴</b>),不可能发生壁移而只有畴转,矫顽力就提高;所以工艺上要通过球磨使粒子小于单畴临界尺寸,并适当提高成型温度(不能太高以免晶粒重结晶长大);用所谓<b>磁场晶粒取向法</b>——把已高温合成并球磨的铁氧体粉末在磁场下模压,使晶粒更好地择优取向,形成与外场一致的结构,提高剩磁,虽然使矫顽力稍有降低,但最大磁能积还是有所增加。</p>
+<p><b>${T('旋磁材料')}(8.4.3)</b>:在两个互相垂直的直流磁场和电磁波磁场作用下,平面偏振的电磁波在材料内部按一定方向的传播过程中,其偏振面会不断旋转——旋磁现象,具有这种磁特性的材料叫旋磁材料。金属磁性材料虽然也有旋磁性,但电阻率较小,涡流损耗太大,电磁波不能深入内部,只能进入厚度不到 1 μm 的表层(趋肤效应),无法利用,所以旋磁性的应用成为铁氧体独有的领域;实际使用的波段为 100–100000 MHz(米波到毫米波),因此又称<b>微波铁氧体</b>。常用:镁锰铁氧体 Mg–MnFe₂O₄、镍铜铁氧体、镍锌铁氧体 Ni–ZnFe₂O₄、以及石榴石铁氧体 3Me₂O₃·5Fe₂O₃(Me = Y³⁺、Sm³⁺、Gd³⁺、Dy³⁺ 等稀土)。多与波导或传输线组成微波器件,用于雷达、通信、导航、遥测遥控设备。</p>
+<p><b>${T('矩磁材料')}(8.4.4)</b>:磁滞回线近似矩形、矩形度好。用剩磁比 B_r/B_m 表征(开关矩形比),也用 B_(−H_m/2)/B_m 描述第二、四象限的矩形度(记忆矩形比)。利用 +B_r、−B_r 两个剩磁状态,磁芯可作记忆、开关或逻辑元件,如 +B_r 代表“1”,−B_r 代表“0”,即电子计算机中的二进制逻辑元件。<b>开关时间</b>:对磁芯输入信号,从感应电流上升到最大值的 10% 算起,到又下降到最大值的 10% 的时间间隔,与外场关系 τ_s = S_w/(H_m − H₀),H₀ ≈ H_c,S_w 称开关常数,常用矩磁铁氧体 S_w 为 2.4×10⁻⁵–12×10⁻⁵ C/m。要求:高的剩磁比 B_r/B_m、小的 H_c、小的 S_w、低损耗、对温度/振动/时间稳定。除少数石榴石型,矩形回线铁氧体都是尖晶石结构,有的自发出现(Mg–Mn 铁氧体,MgO–MnO–Fe₂O₃ 三元系 12%–56% MgO、7%–46% MnO、28%–50% Fe₂O₃ 区域),有的需磁场退火后才出现(Co–Fe、Ni–Fe、Ni–Zn–Co 等)。</p>
+<p><b>压磁材料(8.4.5)</b>:以磁致伸缩效应为原理的铁氧体,用于电磁能与机械能互换的超声器件、磁声器件、电信器件、电子计算机、自动控制;优点是电阻率高、频率特性好、电声效率高(第⑩步)。</p>
+<div class="eq">当前:${TY12[ty][0]}(${TY12[ty][1]});矩磁:H_m = ${f2(P.Hm12)} → 开关时间 τ_s ≈ S_w/(H_m − H₀) = ${f2(tau)}(相对);软磁:μ_i = ${P.mu12} → 截止频率 f_c ≈ 常数/μ_i = ${f0(fc)} MHz(Snoek 型示意,常数 = 1500 MHz)
+回线估计:剩磁 ≈ ${f2(Br)},最大磁能积(任意单位)≈ ${f2(bh)}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ty = P.ty12 === 3 ? 0 : P.ty12, ax = axes(g, W, H, { x0: -4, x1: 4, y0: -1.2, y1: 1.2, xl: 'H', yl: 'B' }); const sA = { Pw: -1, Hp: 5 }, sD = { Pw: 1, Hp: -5 }; const up = [], dn = []; const stA = { Pw: -1, Hp: -5 }; for (let h = -4; h <= 4; h += 0.03) up.push([ax.X(h), ax.Y(loop12(ty, h, stA))]); const stD = { Pw: 1, Hp: 5 }; for (let h = 4; h >= -4; h -= 0.03) dn.push([ax.X(h), ax.Y(loop12(ty, h, stD))]); poly(g, up, C.accent, 3.2); poly(g, dn, C.accent, 3.2); if (P.ty12 === 1) { let best = 0, bh = 0, bm = 0; const st = { Pw: 1, Hp: 5 }; for (let h = 0; h > -3.99; h -= 0.02) { const m = loop12(1, h, { Pw: 1, Hp: 1 }); const p = -h * Math.max(0, m); if (p > best) { best = p; bh = h; bm = m; } } g.fillStyle = alpha(C.c3, 0.35); g.fillRect(ax.X(bh), ax.Y(bm), ax.X(0) - ax.X(bh), ax.Y(0) - ax.Y(bm)); txt(g, '(BH)max', ax.X(bh / 2), ax.Y(bm / 2), C.c3, 12, 'center'); } dot(g, ax.X(LP12.H), ax.Y(loop12(ty, LP12.H, { ...LP12 })), 6, C.c3); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h; if (P.ty12 === 2) { const ax = axes(g, W, H, { x0: 0.7, x1: 4, y0: 0, y1: 8, xl: 'H_m', yl: '开关时间 τ_s' }); curve(g, h => 1.2 / (h - 0.6), 0.7, 4, ax.X, ax.Y, C.accent, 3.2, [], 80); dot(g, ax.X(P.Hm12), ax.Y(Math.min(8, 1.2 / Math.max(0.05, P.Hm12 - 0.6))), 7, C.c3); txt(g, 'τ_s = S_w/(H_m − H₀)', ax.L + 8, ax.T + 16, C.muted, 12, 'left'); return; } const ax = axes(g, W, H, { x0: 4, x1: 11, y0: 0, y1: 1.2, xl: 'lg f / Hz', yl: "μ′/μ_i" }); const fc = 1.5e9 / P.mu12; curve(g, u => 1 / (1 + Math.pow(Math.pow(10, u) / fc, 2)), 4, 11, ax.X, ax.Y, C.accent, 3.2, [], 200); curve(g, u => Math.min(1.2, (Math.pow(10, u) / fc) / (1 + Math.pow(Math.pow(10, u) / fc, 2))), 4, 11, ax.X, ax.Y, C.gap, 2.2, [], 200); ln(g, ax.X(Math.log10(fc)), ax.T, ax.X(Math.log10(fc)), ax.T + ax.ph, alpha(C.muted, 0.7), 1.2, [5, 3]); txt(g, 'f_c', ax.X(Math.log10(fc)) + 3, ax.T + 12, C.muted, 12, 'left'); txt(g, '蓝 μ′(↓),红 μ″(损耗峰)', ax.L + ax.pw - 6, ax.T + 14, C.muted, 11.5, 'right'); }
+});
+
+/* ================= 框架 ================= */
+let cur = 0;
+$('tabs').innerHTML = STEPS.map((s, i) => `<button class="tab" data-s="${i}" aria-pressed="${i === 0}">${s.tab[0]}<small>${s.tab[1]}</small></button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+function setStep(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+  $('aTitle').textContent = s.aT; $('aSub').textContent = s.aS; $('bTitle').textContent = s.bT; $('bSub').textContent = s.bS;
+  if (typeof refreshLesson === 'function') refreshLesson(); else $('lesson').innerHTML = s.lesson(); if (typeof buildOps === 'function') buildOps(); if (s.enter) s.enter.call(s);
+  $('ctl').innerHTML = (s.ctl || []).map(([k, l, mn, mx, st]) => `<div class="field"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input id="c_${k}" data-k="${k}" type="range" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+  $('btns').innerHTML = (s.btn || []).map(([l], j) => `<button class="btn" data-b="${j}">${l}</button>`).join('');
+  $('read').hidden = true;
+  syncCtl();
+}
+$('ctl').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; if (k === 'a' || k === 'xi') getJ(); P.wanAuto = false; P.siAuto = false; if (k === 'pathS') P.playing = false; syncCtl(); });
+$('btns').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; STEPS[cur].btn[+b.dataset.b][1](); });
+function syncCtl(quiet) { (STEPS[cur].ctl || []).forEach(([k, , , , , f]) => { const el = $('c_' + k); if (!el) return; if (!quiet || document.activeElement !== el) el.value = P[k]; $('o_' + k).textContent = f(P[k]); }); }
+$('cvA').addEventListener('click', e => { const s = STEPS[cur]; if (!s.click) return; const r = e.currentTarget.getBoundingClientRect(); s.click.call(s, e.clientX - r.left, e.clientY - r.top); });
+
+{ const c = $('cvA'); let dn = false;
+  const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { const s = STEPS[cur]; if (!s.drag) return; dn = true; c.setPointerCapture(e.pointerId); s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointermove', e => { const s = STEPS[cur]; c.style.cursor = s.drag ? 'crosshair' : 'default'; if (dn && s.drag) s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointerup', () => dn = false); c.addEventListener('pointercancel', () => dn = false); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; P.t += dt;
+  const s = STEPS[cur]; if (s.tick) s.tick.call(s, dt);
+  if (cvs.cvA.w) s.drawA.call(s, begin('cvA')); if (cvs.cvB.w) s.drawB.call(s, begin('cvB'));
+  requestAnimationFrame(frame);
+}
+const themeRefresh = () => readColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeRefresh);
+new MutationObserver(themeRefresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readColors(); setStep(0); requestAnimationFrame(frame);
+
+var refreshLesson = function () { $('lesson').innerHTML = STEPS[cur].lesson(); };
+$('ctl').addEventListener('input', e => { if (e.target.dataset.k) refreshLesson(); });
+window.sim = { P, STEPS, setStep, sMF, Jbs, Nel, HY8, IS4, PM3, M1 };
+})();
+</script>
+
+</body>
+</html>
